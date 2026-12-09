@@ -7,25 +7,26 @@
 <meta name="description" content="Service auto în Satu Mare: mecanică, diagnoză, electrică, vulcanizare, direcție roți, AC. Strada Magnoliei 50, programări la 0756 010 484.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sofia+Sans:wght@300..600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Satoshi-Bold.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" as="image" href="img/f8.webp" media="(min-width: 700px)">
 <link rel="preload" as="image" href="img/f8-m.webp" media="(max-width: 699px)">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js" defer></script>
 <style>
+  @font-face { font-family: "Satoshi"; src: url(fonts/Satoshi-Regular.otf) format("opentype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Satoshi"; src: url(fonts/Satoshi-Medium.otf) format("opentype"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Satoshi"; src: url(fonts/Satoshi-Bold.otf) format("opentype"); font-weight: 700; font-display: swap; }
   :root {
     --ink: #0d2555; --ink2: #4b5672; --mute: #a3aabb; --paper: #ffffff; --hall: #eef0f2; --line: #dfe2e6;
-    --blue: #0d2555; --red: #c84533; --cut: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); --pad: clamp(18px, 4vw, 56px);
+    --blue: #0d2555; --red: #c84533; --pad: clamp(18px, 4vw, 56px);
     --ease: cubic-bezier(.76,0,.24,1);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 "Sofia Sans", system-ui, sans-serif; overflow-x: clip; touch-action: pan-y pinch-zoom; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 "Satoshi", system-ui, sans-serif; overflow-x: clip; touch-action: pan-y pinch-zoom; }
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  h1, h2, h3 { margin: 0; font-family: "Chakra Petch", sans-serif; font-weight: 600; letter-spacing: -.01em; line-height: 1.04; color: var(--ink); }
+  h1, h2, h3 { margin: 0; font-family: "Satoshi", sans-serif; font-weight: 700; letter-spacing: -.025em; line-height: 1.04; color: var(--ink); }
   p { margin: 0; }
   .lm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .2em; margin-bottom: -.2em; }
   .lm > span { display: inline-block; }
@@ -41,14 +42,14 @@
   /* header */
   .top { position: fixed; inset: 0 0 auto; z-index: 50; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--pad); background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); }
   .brand img { height: 40px; width: auto; }
-  .top nav { display: flex; gap: 36px; font: 600 15px "Chakra Petch", sans-serif; }
+  .top nav { display: flex; gap: 36px; font: 500 15px "Satoshi", sans-serif; }
   .top nav a { --roll: var(--red); }
-  .call { font: 600 16px "Chakra Petch", sans-serif; --roll: var(--red); }
+  .call { font: 700 16px "Satoshi", sans-serif; --roll: var(--red); }
   .mb, .menu { display: none; }
 
   /* primul ecran: fațada lor (firma bleumarin), ușa de garaj se ridică și se vede hala */
   section.hero { position: relative; height: 100svh; padding: 72px 0 0; min-height: 600px; padding-top: 72px; display: flex; flex-direction: column; background: var(--hall); }
-  .sign { flex: none; height: 76px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; gap: clamp(18px, 3.4vw, 54px); font: 600 clamp(13px, 1.5vw, 22px) "Chakra Petch", sans-serif; letter-spacing: .04em; white-space: nowrap; overflow: hidden; }
+  .sign { flex: none; height: 76px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; gap: clamp(18px, 3.4vw, 54px); font: 700 clamp(13px, 1.5vw, 22px) "Satoshi", sans-serif; letter-spacing: .04em; white-space: nowrap; overflow: hidden; }
   .sign img { height: 44px; width: auto; }
   .bay { position: relative; flex: 1; overflow: hidden; }
   .bay picture, .bay picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -57,17 +58,17 @@
   .door { position: absolute; inset: 0; z-index: 3; background: repeating-linear-gradient(180deg, #7d838c 0 calc(14.28% - 3px), #5f656e calc(14.28% - 3px) 14.28%); }
   .door::after { content: ""; position: absolute; left: 50%; bottom: 8%; width: 140px; height: 8px; margin-left: -70px; background: #4a4f57; }
   .hero .in { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(26px, 5vh, 56px); }
-  .hero h1 { font-size: clamp(42px, 5.6vw, 88px); max-width: 15ch; }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 88px); max-width: 12ch; }
   .hero .sub { margin-top: 16px; font-size: 19px; color: var(--ink2); max-width: 46ch; }
   .hero .btns { margin-top: 24px; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; height: 54px; padding: 0 26px; clip-path: var(--cut); font: 600 16px "Chakra Petch", sans-serif; letter-spacing: .02em; transition: background .25s, color .25s; }
+  .btn { display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: 10px; font: 700 16px "Satoshi", sans-serif; transition: background .25s, color .25s; }
   .btn.red { background: var(--red); color: #fff; }
   .btn.red:hover { background: #a9372a; }
   .btn.ghost { background: var(--ink); color: #fff; }
   .btn.ghost:hover { background: #071736; }
   .note { margin-top: 18px; font-size: 15px; color: var(--ink2); }
-  .note b { color: var(--red); font-weight: 600; }
+  .note b { color: var(--red); font-weight: 700; }
 
   /* linia de aliniere dintre secțiuni (ca laserul de la direcția roților) */
   .laser { position: relative; height: 1px; margin: 0 var(--pad); }
@@ -81,33 +82,34 @@
 
   /* intro */
   .intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
-  .intro .big { font-weight: 300; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.22; letter-spacing: -.01em; }
+  .intro .big { font-weight: 400; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.22; letter-spacing: -.01em; }
   .intro .ph { position: relative; padding-bottom: 18%; }
   .intro .ph .a { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
   .intro .ph .b { position: absolute; right: -2%; bottom: 0; width: 52%; aspect-ratio: 3/2; object-fit: cover; border: 8px solid var(--paper); }
   .intro .ph figcaption { position: absolute; left: 0; bottom: 4px; font-size: 13px; color: var(--ink2); max-width: 40%; }
 
   /* servicii */
-  .serv { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+  .serv { background: var(--hall); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
   .serv h2 { margin-bottom: 40px; }
   .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .rows li { padding: 26px 0 24px; border-bottom: 1px solid var(--line); color: var(--mute); transition: color .45s; cursor: default; }
+  .rows li { padding: 26px 0 24px; border-bottom: 1px solid #d3d7dd; color: var(--mute); transition: color .45s; cursor: default; }
   .rows li.on { color: var(--ink); }
   .rows h3 { font-size: clamp(26px, 2.6vw, 40px); }
   .rows p { margin-top: 10px; font-size: 17px; max-width: 46ch; color: inherit; }
   .rows li.on p { color: var(--ink2); }
   .rows .th { display: none; }
-  .rows .price { display: inline-block; margin-top: 12px; font: 600 15px "Chakra Petch", sans-serif; color: var(--red); }
-  .stick { position: sticky; top: 96px; height: calc(100vh - 140px); max-height: 720px; overflow: hidden; background: var(--hall); }
+  .rows .price { display: inline-block; margin-top: 12px; font: 700 15px "Satoshi", sans-serif; color: var(--red); }
+  .stick { position: sticky; top: 96px; height: calc(100vh - 140px); max-height: 720px; overflow: hidden; background: #dfe2e6; }
   .stick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s, transform 1.4s cubic-bezier(.2,.7,.2,1); }
   .stick img.on { opacity: 1; transform: scale(1); }
 
   /* anvelope */
-  .tyre { background: var(--hall); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .tyre { background: var(--red); color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
   .tyre .ph { aspect-ratio: 4/3; overflow: hidden; }
   .tyre .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; }
-  .tyre p { margin-top: 24px; max-width: 44ch; color: var(--ink2); }
-  .tyre .free { display: inline-block; margin-top: 28px; padding: 12px 20px; background: var(--red); color: #fff; font: 600 16px "Chakra Petch", sans-serif; clip-path: var(--cut); }
+  .tyre h2 { color: #fff; }
+  .tyre p { margin-top: 24px; max-width: 44ch; color: rgba(255,255,255,.82); }
+  .tyre .free { display: inline-block; margin-top: 28px; padding: 12px 20px; background: #fff; color: var(--red); font: 700 16px "Satoshi", sans-serif; border-radius: 10px; }
 
   /* flote */
   .fleet { position: relative; color: #fff; background: var(--ink); overflow: hidden; padding: 0; }
@@ -122,7 +124,7 @@
   .fleet .btn.red:hover { background: #fff; color: var(--ink); }
 
   /* hala */
-  .hall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+  .hall { background: var(--hall); display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
   .hall h2 { grid-column: 1 / 7; margin-bottom: 30px; }
   .hall figure { margin: 0; overflow: hidden; }
   .hall figure img { width: 100%; height: 100%; object-fit: cover; }
@@ -133,7 +135,7 @@
 
   /* contact */
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); border-top: 1px solid var(--line); }
-  .tel { display: block; margin-top: 30px; font-family: "Chakra Petch", sans-serif; font-weight: 600; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; color: var(--ink); }
+  .tel { display: block; margin-top: 30px; font-family: "Satoshi", sans-serif; font-weight: 700; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; color: var(--ink); }
   .tel:hover { color: var(--red); }
   .contact .btns { margin-top: 28px; }
   .det { margin: 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--line); }
@@ -141,7 +143,7 @@
   .det dt { color: var(--ink2); font-size: 15px; padding-right: 28px; }
   .det dd a { border-bottom: 1px solid var(--line); }
   .map { margin-top: 24px; aspect-ratio: 16/10; background: var(--hall); display: grid; place-items: center; position: relative; overflow: hidden; }
-  .map button { font: 600 15px "Chakra Petch", sans-serif; background: var(--ink); color: #fff; border: 0; height: 48px; padding: 0 22px; clip-path: var(--cut); cursor: pointer; }
+  .map button { font: 700 15px "Satoshi", sans-serif; background: var(--ink); color: #fff; border: 0; height: 48px; padding: 0 22px; border-radius: 10px; cursor: pointer; }
   .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
   footer { background: var(--ink); color: rgba(255,255,255,.7); padding: 44px var(--pad) 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px; }
@@ -153,7 +155,7 @@
   @media (max-width: 899px) {
     body { font-size: 17px; }
     .top nav, .top .call { display: none; }
-    .mb { display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border: 0; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); background: var(--ink); color: #fff; font: 600 15px "Chakra Petch", sans-serif; }
+    .mb { display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font: 700 15px "Satoshi", sans-serif; }
     .brand img { height: 34px; }
     .top { height: 64px; }
     section.hero { padding: 64px 0 0; }
@@ -166,9 +168,9 @@
     .menuOpen .menu { visibility: visible; opacity: 1; }
     .menuOpen .top { background: var(--paper); color: var(--ink); }
     .menu nav { display: grid; }
-    .menu nav a { font: 600 11vw "Chakra Petch", sans-serif; padding: 10px 0; border-bottom: 1px solid var(--line); --roll: var(--red); }
+    .menu nav a { font: 700 11vw "Satoshi", sans-serif; padding: 10px 0; border-bottom: 1px solid var(--line); --roll: var(--red); }
     .menu .mt { font-size: 15px; color: var(--ink2); }
-    .menu .mt a { display: block; font: 600 26px "Chakra Petch", sans-serif; color: var(--ink); margin-bottom: 6px; }
+    .menu .mt a { display: block; font: 700 26px "Satoshi", sans-serif; color: var(--ink); margin-bottom: 6px; }
     .hero .in { grid-template-columns: 1fr; gap: 22px; }
     .hero h1 { font-size: clamp(36px, 10.4vw, 54px); }
     .btn { height: 50px; padding: 0 18px; }
@@ -185,7 +187,7 @@
     .fleet .in { padding-block: 72px; }
     .bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .45s var(--ease); }
     .bar.on { transform: none; }
-    .bar a { height: 48px; display: grid; place-items: center; clip-path: var(--cut); font: 600 16px "Chakra Petch", sans-serif; }
+    .bar a { height: 48px; display: grid; place-items: center; border-radius: 10px; font: 700 16px "Satoshi", sans-serif; }
     .bar a:first-child { background: var(--red); color: #fff; }
     .bar a:last-child { background: var(--ink); color: #fff; }
     footer { padding-bottom: 96px; }
