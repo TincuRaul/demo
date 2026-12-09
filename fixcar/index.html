@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fix Car Satu Mare | Service auto, Strada Magnoliei 50</title>
+<meta name="description" content="Service auto în Satu Mare: mecanică, diagnoză, electrică, vulcanizare, direcție roți, AC. Strada Magnoliei 50, programări la 0756 010 484.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/f3.webp" media="(min-width: 700px)">
+<link rel="preload" as="image" href="img/f3-m.webp" media="(max-width: 699px)">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js" defer></script>
+<style>
+  :root {
+    --ink: #14171c; --ink2: #4a505a; --mute: #9aa0a8; --paper: #ffffff; --hall: #eef0f2; --line: #dfe2e6;
+    --blue: #2a4fc4; --red: #e3342b; --pad: clamp(18px, 4vw, 56px);
+    --ease: cubic-bezier(.76,0,.24,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 "Archivo", system-ui, sans-serif; font-stretch: 100%; overflow-x: clip; touch-action: pan-y pinch-zoom; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { margin: 0; font-weight: 700; font-stretch: 112%; letter-spacing: -.01em; line-height: 1.04; }
+  p { margin: 0; }
+  .lm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .2em; margin-bottom: -.2em; }
+  .lm > span { display: inline-block; }
+
+  /* întorsătura literelor din meniu */
+  .roll { display: inline-block; white-space: nowrap; }
+  .roll .l { display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.12; padding-bottom: .06em; margin-bottom: -.06em; }
+  .roll .l > span { display: inline-block; text-shadow: 0 1.18em 0 var(--roll, currentColor); transition: transform .75s var(--ease); transition-delay: calc(var(--d) * 1ms); }
+  .roll .sp { display: inline-block; width: .28em; }
+  @media (hover: hover) { a:hover .roll .l > span { transform: translateY(-1.18em); } }
+  .roll.go .l > span { transform: translateY(-1.18em); }
+
+  /* header */
+  .top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--pad); color: #fff; transition: background .4s, color .4s, padding .4s, box-shadow .4s; }
+  .top.on { background: rgba(255,255,255,.96); color: var(--ink); padding-block: 12px; box-shadow: 0 1px 0 var(--line); }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand b { font-weight: 800; font-stretch: 125%; font-size: 22px; letter-spacing: .01em; }
+  .brand b i { font-style: normal; color: var(--red); }
+  .brand span { font-size: 13px; opacity: .75; }
+  .top nav { display: flex; gap: 34px; font-size: 15px; font-weight: 500; }
+  .top nav a { --roll: var(--red); }
+  .call { font-weight: 600; font-size: 15px; --roll: var(--red); }
+  .mb, .menu { display: none; }
+
+  /* primul ecran */
+  .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; background: #1b1e23; }
+  .hero picture, .hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero picture img { object-position: 60% 50%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,14,18,.45) 0%, rgba(12,14,18,0) 26%, rgba(12,14,18,0) 42%, rgba(12,14,18,.78) 100%); }
+  .door { position: absolute; inset: 0; z-index: 3; background: repeating-linear-gradient(180deg, #3b4048 0 calc(12.5% - 2px), #2a2e34 calc(12.5% - 2px) 12.5%); }
+  .door::after { content: ""; position: absolute; left: 50%; bottom: 7%; width: 120px; height: 6px; margin-left: -60px; border-radius: 3px; background: #1d2025; }
+  .hero .in { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(28px, 6vh, 64px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; }
+  .hero h1 { font-size: clamp(44px, 6.2vw, 96px); max-width: 13ch; }
+  .hero .side { max-width: 380px; display: grid; gap: 18px; }
+  .hero .side p { font-size: 17px; color: rgba(255,255,255,.88); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 4px; font-weight: 600; font-size: 16px; transition: background .25s, color .25s; }
+  .btn.red { background: var(--red); color: #fff; }
+  .btn.red:hover { background: #c92921; }
+  .btn.ghost { border: 1.5px solid currentColor; }
+  .btn.ghost:hover { background: #fff; color: var(--ink); }
+  .note { font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.8); border-top: 1px solid rgba(255,255,255,.28); padding-top: 14px; }
+  .note b { color: #fff; font-weight: 600; }
+
+  /* linia de aliniere dintre secțiuni (ca laserul de la direcția roților) */
+  .laser { position: relative; height: 1px; margin: 0 var(--pad); }
+  .laser i { position: absolute; inset: 0; background: var(--red); transform: scaleX(0); }
+  .laser::before, .laser::after { content: ""; position: absolute; top: -5px; width: 1px; height: 11px; background: var(--red); opacity: 0; transition: opacity .4s .9s; }
+  .laser::before { left: 0; } .laser::after { right: 0; }
+  .laser.on::before, .laser.on::after { opacity: 1; }
+
+  section { padding: clamp(72px, 11vw, 150px) var(--pad); }
+  .kick { font-size: 15px; color: var(--ink2); margin-bottom: 22px; }
+  h2 { font-size: clamp(34px, 4.6vw, 68px); max-width: 16ch; }
+
+  /* intro */
+  .intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .intro .big { font-weight: 300; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.22; letter-spacing: -.01em; }
+  .intro .ph { position: relative; padding-bottom: 18%; }
+  .intro .ph .a { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+  .intro .ph .b { position: absolute; right: -2%; bottom: 0; width: 52%; aspect-ratio: 3/2; object-fit: cover; border: 8px solid var(--paper); }
+  .intro .ph figcaption { position: absolute; left: 0; bottom: 4px; font-size: 13px; color: var(--ink2); max-width: 40%; }
+
+  /* servicii */
+  .serv { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+  .serv h2 { margin-bottom: 40px; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rows li { padding: 26px 0 24px; border-bottom: 1px solid var(--line); color: var(--mute); transition: color .45s; cursor: default; }
+  .rows li.on { color: var(--ink); }
+  .rows h3 { font-size: clamp(26px, 2.6vw, 40px); }
+  .rows p { margin-top: 10px; font-size: 17px; max-width: 46ch; color: inherit; }
+  .rows li.on p { color: var(--ink2); }
+  .rows .th { display: none; }
+  .rows .price { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--red); }
+  .stick { position: sticky; top: 96px; height: calc(100vh - 140px); max-height: 720px; overflow: hidden; background: var(--hall); }
+  .stick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .stick img.on { opacity: 1; transform: scale(1); }
+
+  /* anvelope */
+  .tyre { background: var(--hall); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .tyre .ph { aspect-ratio: 4/3; overflow: hidden; }
+  .tyre .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; }
+  .tyre p { margin-top: 24px; max-width: 44ch; color: var(--ink2); }
+  .tyre .free { display: inline-block; margin-top: 28px; padding: 10px 14px; background: var(--red); color: #fff; font-weight: 600; font-size: 15px; border-radius: 4px; }
+
+  /* flote */
+  .fleet { position: relative; color: #fff; background: var(--ink); overflow: hidden; padding: 0; }
+  .fleet .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+  .fleet .in { position: relative; padding: clamp(80px, 12vw, 170px) var(--pad); display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; }
+  .fleet .kick { color: rgba(255,255,255,.7); }
+  .fleet .lead { margin-top: 22px; font-size: 19px; max-width: 40ch; color: rgba(255,255,255,.86); }
+  .fleet ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.25); }
+  .fleet li { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.25); font-size: 18px; display: flex; gap: 14px; align-items: baseline; }
+  .fleet li::before { content: ""; flex: none; width: 14px; height: 1px; background: var(--red); transform: translateY(-5px); }
+  .fleet .btns { margin-top: 30px; }
+
+  /* hala */
+  .hall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+  .hall h2 { grid-column: 1 / 7; margin-bottom: 30px; }
+  .hall figure { margin: 0; overflow: hidden; }
+  .hall figure img { width: 100%; height: 100%; object-fit: cover; }
+  .hall .g1 { grid-column: 1 / 8; aspect-ratio: 3/2; }
+  .hall .g2 { grid-column: 8 / 13; aspect-ratio: 4/5; align-self: end; }
+  .hall .g3 { grid-column: 3 / 9; aspect-ratio: 3/2; margin-top: 14px; }
+  .hall .cap { grid-column: 9 / 13; align-self: end; font-size: 15px; color: var(--ink2); padding-bottom: 6px; }
+
+  /* contact */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); border-top: 1px solid var(--line); }
+  .tel { display: block; margin-top: 30px; font-weight: 700; font-stretch: 112%; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; color: var(--ink); }
+  .tel:hover { color: var(--red); }
+  .contact .btns { margin-top: 28px; }
+  .contact .btn.ghost { color: var(--ink); }
+  .contact .btn.ghost:hover { background: var(--ink); color: #fff; }
+  .det { margin: 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--line); }
+  .det dt, .det dd { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .det dt { color: var(--ink2); font-size: 15px; padding-right: 28px; }
+  .det dd a { border-bottom: 1px solid var(--line); }
+  .map { margin-top: 24px; aspect-ratio: 16/10; background: var(--hall); display: grid; place-items: center; position: relative; overflow: hidden; }
+  .map button { font: 600 15px "Archivo", sans-serif; background: var(--paper); border: 1px solid var(--line); height: 46px; padding: 0 18px; border-radius: 4px; cursor: pointer; }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,.7); padding: 44px var(--pad) 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px; }
+  footer .brand { color: #fff; }
+
+  .bar { display: none; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  @media (max-width: 899px) {
+    body { font-size: 17px; }
+    .top nav, .top .call { display: none; }
+    .mb { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1.5px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 600 15px "Archivo", sans-serif; }
+    .menu { display: flex; position: fixed; inset: 0; z-index: 49; background: var(--paper); color: var(--ink); padding: 96px var(--pad) 32px; display: flex; flex-direction: column; justify-content: space-between; visibility: hidden; opacity: 0; transition: opacity .4s, visibility .4s; }
+    .menuOpen .menu { visibility: visible; opacity: 1; }
+    .menuOpen .top { background: var(--paper); color: var(--ink); }
+    .menu nav { display: grid; }
+    .menu nav a { font-weight: 700; font-stretch: 112%; font-size: 11vw; padding: 10px 0; border-bottom: 1px solid var(--line); --roll: var(--red); }
+    .menu .mt { font-size: 15px; color: var(--ink2); }
+    .menu .mt a { display: block; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .hero .in { grid-template-columns: 1fr; gap: 22px; }
+    .hero h1 { font-size: clamp(40px, 11.4vw, 60px); }
+    .btn { height: 50px; padding: 0 18px; }
+    .intro, .serv, .tyre, .contact, .fleet .in { grid-template-columns: 1fr; }
+    .stick { display: none; }
+    .rows li { color: var(--ink); display: grid; grid-template-columns: 1fr 88px; gap: 16px; align-items: start; padding: 22px 0; }
+    .rows li p { color: var(--ink2); }
+    .rows .th { display: block; width: 88px; height: 88px; object-fit: cover; }
+    .rows h3 { font-size: 26px; }
+    .hall h2, .hall .g1, .hall .g2, .hall .g3, .hall .cap { grid-column: 1 / -1; }
+    .hall .g2 { aspect-ratio: 3/2; }
+    .hall .g3 { margin-top: 0; }
+    section { padding-block: 64px; }
+    .fleet .in { padding-block: 72px; }
+    .bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .45s var(--ease); }
+    .bar.on { transform: none; }
+    .bar a { height: 48px; display: grid; place-items: center; border-radius: 4px; font-weight: 600; }
+    .bar a:first-child { background: var(--red); color: #fff; }
+    .bar a:last-child { border: 1.5px solid var(--ink); }
+    footer { padding-bottom: 96px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .door { display: none; } *, *::before, *::after { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="brand" href="#" aria-label="Fix Car Satu Mare, sus"><b>FIX <i>CAR</i></b><span>Satu Mare</span></a>
+  <nav aria-label="Meniu">
+    <a href="#servicii">Servicii</a><a href="#anvelope">Anvelope</a><a href="#flote">Flote</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="call" href="tel:+40756010484">0756 010 484</a>
+  <button class="mb" id="mb" aria-expanded="false" aria-controls="menu"><span>Meniu</span></button>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Meniu telefon">
+    <a href="#servicii">Servicii</a><a href="#anvelope">Anvelope</a><a href="#flote">Flote</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="mt"><a href="tel:+40756010484">0756 010 484</a>Strada Magnoliei 50, Satu Mare</div>
+</div>
+
+<main>
+  <section class="hero" style="padding:0">
+    <picture>
+      <source media="(max-width: 699px)" srcset="img/f3-m.webp">
+      <img src="img/f3.webp" alt="Mercedes roșu ridicat pe elevator în hala Fix Car" fetchpriority="high">
+    </picture>
+    <div class="door" id="door" aria-hidden="true"></div>
+    <div class="in">
+      <h1 class="rvl">Cel mai modern service auto din Satu Mare.</h1>
+      <div class="side">
+        <p class="hp">Mecanică, diagnoză, electrică, anvelope și direcție roți, pe Strada Magnoliei 50.</p>
+        <div class="btns hp">
+          <a class="btn red" href="tel:+40756010484">Sunați: 0756 010 484</a>
+          <a class="btn ghost" href="https://wa.me/40756010484?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20o%20program%C4%83re%20la%20Fix%20Car." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="note hp" id="mos"><b>Până pe 23 decembrie:</b> la o reparație de minimum 800 de lei puteți câștiga premiul de 2.000 de lei.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <p class="big tx">O hală nouă, cu elevatoare noi și aparatură pentru diagnoză și geometrie. Aduceți mașina, o verificăm și vă spunem clar ce trebuie reparat.</p>
+    <figure class="ph rv" style="margin:0">
+      <img class="a" src="img/f6.webp" alt="Hala Fix Car cu două elevatoare și mașini în lucru" loading="lazy">
+      <img class="b" src="img/f2-m.webp" alt="Mecanic Fix Car la aparatul de geometrie roți" loading="lazy">
+      <figcaption class="tx">Service multimarcă: indiferent ce mașină conduceți.</figcaption>
+    </figure>
+  </section>
+
+  <div class="laser"><i></i></div>
+
+  <section class="serv" id="servicii">
+    <div>
+      <p class="kick tx">Servicii</p>
+      <h2 class="rvl">Tot ce are nevoie mașina, într-un singur loc.</h2>
+      <ul class="rows" id="rows">
+        <li data-i="0"><div><h3 class="tx">Mecanică și revizii</h3><p class="tx">Schimb de ulei și filtre, frâne, motor, cutie de viteze și sistemul de direcție.</p></div><img class="th" src="img/f6-m.webp" alt="" loading="lazy"></li>
+        <li data-i="1"><div><h3 class="tx">Diagnoză auto</h3><p class="tx">Citim erorile, verificăm parametrii motorului și vă dăm recomandări clare pentru reparație.</p></div><img class="th" src="img/f7-m.webp" alt="" loading="lazy"></li>
+        <li data-i="2"><div><h3 class="tx">Electrică auto</h3><p class="tx">Căutăm și reparăm problemele electrice ale mașinii.</p></div><img class="th" src="img/f7-m.webp" alt="" loading="lazy" style="object-position:30% 50%"></li>
+        <li data-i="3"><div><h3 class="tx">Vulcanizare</h3><p class="tx">Schimb de anvelope, jantat-dejantat, echilibrare și reparații de pene.</p></div><img class="th" src="img/f3-m.webp" alt="" loading="lazy" style="object-position:75% 70%"></li>
+        <li data-i="4"><div><h3 class="tx">Direcție roți</h3><p class="tx">Reglăm unghiul de fugă cu aparatură 3D, ca mașina să nu tragă într-o parte și anvelopele să nu se tocească pe o singură margine.</p></div><img class="th" src="img/f2-m.webp" alt="" loading="lazy"></li>
+        <li data-i="5"><div><h3 class="tx">AC, ozonizare, igienizare</h3><p class="tx">Încărcare cu freon, întreținerea instalației de aer condiționat și ozonizarea habitaclului.</p><span class="price">Între 60 și 600 de lei, după pachet</span></div><img class="th" src="img/f1-m.webp" alt="" loading="lazy" style="object-position:10% 70%"></li>
+      </ul>
+    </div>
+    <div class="stick" aria-hidden="true">
+      <img src="img/f6.webp" alt="" loading="lazy">
+      <img src="img/f7.webp" alt="" loading="lazy">
+      <img src="img/f7.webp" alt="" loading="lazy" style="object-position:20% 50%">
+      <img src="img/f3.webp" alt="" loading="lazy" style="object-position:70% 60%">
+      <img src="img/f2.webp" alt="" loading="lazy">
+      <img src="img/f1.webp" alt="" loading="lazy" style="object-position:12% 60%">
+    </div>
+  </section>
+
+  <section class="tyre" id="anvelope">
+    <div class="ph rv"><img src="img/f3.webp" alt="Roțile unei mașini ridicate pe elevator" loading="lazy"></div>
+    <div>
+      <p class="kick tx">Anvelope</p>
+      <h2 class="rvl">Montajul e gratuit la anvelopele cumpărate de la noi.</h2>
+      <p class="tx">Vă ajutăm să alegeți anvelopele potrivite pentru mașina dumneavoastră. Pe cele de sezon le puteți lăsa la noi, în hotelul pentru anvelope, contra cost.</p>
+      <span class="free rv">Montaj gratuit</span>
+    </div>
+  </section>
+
+  <section class="fleet" id="flote">
+    <img class="bg" src="img/f4.webp" alt="" loading="lazy">
+    <div class="in">
+      <div>
+        <p class="kick tx">Pentru firme</p>
+        <h2 class="rvl">Aveți o flotă de mașini? Avem grijă de ea.</h2>
+        <p class="lead tx">Dumneavoastră vă ocupați de afacere, noi ținem mașinile în mișcare.</p>
+        <div class="btns rv"><a class="btn red" href="tel:+40756010484">Cereți o ofertă pentru flotă</a></div>
+      </div>
+      <ul>
+        <li><span class="tx">Programări prioritare</span></li>
+        <li><span class="tx">Facturare simplificată</span></li>
+        <li><span class="tx">Reparații mecanice și electrice</span></li>
+        <li><span class="tx">Diagnoză și revizii</span></li>
+        <li><span class="tx">Vulcanizare și întreținere</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hall">
+    <h2 class="rvl">Hala noastră.</h2>
+    <figure class="g1 rv"><img src="img/f1.webp" alt="Hala Fix Car, curată, cu elevator și stație AC" loading="lazy"></figure>
+    <figure class="g2 rv"><img src="img/f5-m.webp" alt="Totemul Fix Car din fața service-ului" loading="lazy" style="object-position:62% 50%"></figure>
+    <figure class="g3 rv"><img src="img/f4.webp" alt="Fațada Fix Car: diagnoză, direcție roți, service auto" loading="lazy"></figure>
+    <p class="cap tx">Strada Magnoliei 50, Satu Mare. Intrați direct pe una dintre cele două uși.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <div>
+      <p class="kick tx">Programări</p>
+      <h2 class="rvl">Sunați și vă spunem când puteți veni.</h2>
+      <a class="tel rv" href="tel:+40756010484">0756 010 484</a>
+      <div class="btns rv">
+        <a class="btn red" href="tel:+40756010484">Sunați acum</a>
+        <a class="btn ghost" href="https://wa.me/40756010484?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20o%20program%C4%83re%20la%20Fix%20Car." target="_blank" rel="noopener">Scrieți pe WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <dl class="det rv">
+        <dt>Adresă</dt><dd>Strada Magnoliei 50, Satu Mare</dd>
+        <dt>Telefon</dt><dd><a href="tel:+40756010484">0756 010 484</a>, <a href="tel:+40756010485">0756 010 485</a></dd>
+        <dt>Email</dt><dd><a href="mailto:contact@fixcarsatumare.ro">contact@fixcarsatumare.ro</a></dd>
+        <dt>Facebook</dt><dd><a href="https://www.facebook.com/fixcarsatumare" target="_blank" rel="noopener">Fix Car - Satu Mare</a></dd>
+      </dl>
+      <div class="map rv" id="map"><button type="button" id="mapb">Arată harta</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="brand"><b>FIX <i>CAR</i></b><span>Satu Mare</span></span>
+  <span>Demo realizat de RTWEB pentru Fix Car. Pozele sunt de pe pagina de Facebook Fix Car.</span>
+</footer>
+
+<div class="bar" id="bar"><a href="tel:+40756010484">Sunați</a><a href="https://wa.me/40756010484" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const desk = matchMedia("(min-width: 900px)");
+
+  // campania de Crăciun dispare după 23.12
+  if (new Date() > new Date("2026-12-23T23:59:59")) $("#mos").remove();
+
+  // header alb după primul ecran, bara de jos pe telefon
+  const top = $("#top"), bar = $("#bar");
+  const onScroll = () => { top.classList.toggle("on", scrollY > 40); bar.classList.toggle("on", scrollY > innerHeight * .8); };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // meniul pe telefon
+  const mb = $("#mb"), menu = $("#menu");
+  const setMenu = (on) => { document.documentElement.classList.toggle("menuOpen", on); mb.setAttribute("aria-expanded", on); menu.setAttribute("aria-hidden", !on); mb.firstElementChild.textContent = on ? "Închide" : "Meniu"; };
+  mb.addEventListener("click", () => setMenu(!document.documentElement.classList.contains("menuOpen")));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+
+  // literele din meniu se rostogolesc, valul pornește din mijloc
+  $$(".top nav a, .call, .menu nav a").forEach((a) => {
+    const t = a.textContent.trim(); a.setAttribute("aria-label", t); const ch = [...t], mid = (ch.length - 1) / 2;
+    a.innerHTML = `<span class="roll" aria-hidden="true">${ch.map((c, i) => c === " " ? '<span class="sp"></span>' : `<span class="l"><span style="--d:${Math.round(Math.abs(i - mid) * 24)}">${c}</span></span>`).join("")}</span>`;
+  });
+  mb.addEventListener("click", () => { if (!document.documentElement.classList.contains("menuOpen") || reduce) return;
+    menu.querySelectorAll("nav .roll").forEach((r, k) => { r.classList.remove("go"); setTimeout(() => r.classList.add("go"), 450 + k * 90); setTimeout(() => r.classList.remove("go"), 1450 + k * 90); }); });
+
+  // harta se încarcă doar la clic (fără cookie-uri Google înainte)
+  $("#mapb").addEventListener("click", () => { $("#map").innerHTML = '<iframe title="Fix Car pe hartă" loading="lazy" src="https://www.google.com/maps?q=Strada+Magnoliei+50,+Satu+Mare&output=embed"></iframe>'; });
+
+  // serviciul curent se aprinde, iar poza din dreapta se schimbă (pe calculator)
+  const rows = $$("#rows li"), pics = $$(".stick img");
+  const setOn = (i) => { rows.forEach((r, k) => r.classList.toggle("on", k === i)); pics.forEach((p, k) => p.classList.toggle("on", k === i)); };
+  setOn(0);
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setOn(+e.target.dataset.i)), { rootMargin: "-45% 0px -45% 0px" });
+  rows.forEach((r) => { io.observe(r); r.addEventListener("mouseenter", () => desk.matches && setOn(+r.dataset.i)); });
+
+  if (reduce || !window.gsap) { $("#door")?.remove(); $$(".laser i").forEach((i) => i.style.transform = "none"); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // cuvintele urcă din mască
+  const split = (el) => { const walk = (n) => { [...n.childNodes].forEach((c) => {
+      if (c.nodeType === 3) { if (!c.textContent.trim()) return; const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) { f.append(" "); return; } const o = document.createElement("span"); o.className = "lm"; o.innerHTML = "<span></span>"; o.firstChild.textContent = w; f.append(o); });
+        c.replaceWith(f); }
+      else if (c.nodeType === 1) walk(c); }); }; walk(el); return el.querySelectorAll(".lm > span"); };
+
+  // ușa de garaj se ridică și arată hala, apoi intră titlul
+  const h1w = split($(".hero h1"));
+  gsap.set(h1w, { yPercent: 115 }); gsap.set(".hp", { opacity: 0, y: 16 });
+  gsap.timeline({ delay: .25 })
+    .to("#door", { yPercent: -100, duration: 1.5, ease: "expo.inOut" })
+    .from(".hero picture img", { scale: 1.12, duration: 2.2, ease: "expo.out" }, .4)
+    .to(h1w, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: .06 }, 1.05)
+    .to(".hp", { opacity: 1, y: 0, duration: .9, ease: "power3.out", stagger: .1 }, 1.4)
+    .add(() => $("#door").remove());
+  gsap.to(".hero picture", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+  $$("main .rvl").forEach((el) => { if (el.closest(".hero")) return; const ws = split(el);
+    gsap.from(ws, { yPercent: 115, duration: 1.05, ease: "expo.out", stagger: .05, scrollTrigger: { trigger: el, start: "top 88%" } }); });
+  $$("main .tx").forEach((el) => { const ws = split(el); if (!ws.length) return;
+    gsap.from(ws, { yPercent: 110, duration: .9, ease: "expo.out", stagger: Math.min(.025, .6 / ws.length), scrollTrigger: { trigger: el, start: "top 92%" } }); });
+  $$("main .rv").forEach((el) => gsap.from(el, { y: 24, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%" } }));
+
+  // laserul de aliniere se trage din mijloc spre capete
+  $$(".laser").forEach((l) => gsap.to(l.querySelector("i"), { scaleX: 1, duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: l, start: "top 85%", onEnter: () => l.classList.add("on") } }));
+});
+</script>
+</body>
+</html>
