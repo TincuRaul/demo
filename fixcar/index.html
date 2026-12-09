@@ -9,23 +9,23 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/f3.webp" media="(min-width: 700px)">
-<link rel="preload" as="image" href="img/f3-m.webp" media="(max-width: 699px)">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sofia+Sans:wght@300..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/f8.webp" media="(min-width: 700px)">
+<link rel="preload" as="image" href="img/f8-m.webp" media="(max-width: 699px)">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js" defer></script>
 <style>
   :root {
-    --ink: #14171c; --ink2: #4a505a; --mute: #9aa0a8; --paper: #ffffff; --hall: #eef0f2; --line: #dfe2e6;
-    --blue: #2a4fc4; --red: #e3342b; --pad: clamp(18px, 4vw, 56px);
+    --ink: #0d2555; --ink2: #4b5672; --mute: #a3aabb; --paper: #ffffff; --hall: #eef0f2; --line: #dfe2e6;
+    --blue: #0d2555; --red: #c84533; --cut: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); --pad: clamp(18px, 4vw, 56px);
     --ease: cubic-bezier(.76,0,.24,1);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 "Archivo", system-ui, sans-serif; font-stretch: 100%; overflow-x: clip; touch-action: pan-y pinch-zoom; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 "Sofia Sans", system-ui, sans-serif; overflow-x: clip; touch-action: pan-y pinch-zoom; }
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  h1, h2, h3 { margin: 0; font-weight: 700; font-stretch: 112%; letter-spacing: -.01em; line-height: 1.04; }
+  h1, h2, h3 { margin: 0; font-family: "Chakra Petch", sans-serif; font-weight: 600; letter-spacing: -.01em; line-height: 1.04; color: var(--ink); }
   p { margin: 0; }
   .lm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .2em; margin-bottom: -.2em; }
   .lm > span { display: inline-block; }
@@ -39,36 +39,35 @@
   .roll.go .l > span { transform: translateY(-1.18em); }
 
   /* header */
-  .top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--pad); color: #fff; transition: background .4s, color .4s, padding .4s, box-shadow .4s; }
-  .top.on { background: rgba(255,255,255,.96); color: var(--ink); padding-block: 12px; box-shadow: 0 1px 0 var(--line); }
-  .brand { display: flex; align-items: baseline; gap: 10px; }
-  .brand b { font-weight: 800; font-stretch: 125%; font-size: 22px; letter-spacing: .01em; }
-  .brand b i { font-style: normal; color: var(--red); }
-  .brand span { font-size: 13px; opacity: .75; }
-  .top nav { display: flex; gap: 34px; font-size: 15px; font-weight: 500; }
+  .top { position: fixed; inset: 0 0 auto; z-index: 50; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--pad); background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+  .brand img { height: 40px; width: auto; }
+  .top nav { display: flex; gap: 36px; font: 600 15px "Chakra Petch", sans-serif; }
   .top nav a { --roll: var(--red); }
-  .call { font-weight: 600; font-size: 15px; --roll: var(--red); }
+  .call { font: 600 16px "Chakra Petch", sans-serif; --roll: var(--red); }
   .mb, .menu { display: none; }
 
-  /* primul ecran */
-  .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; background: #1b1e23; }
-  .hero picture, .hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero picture img { object-position: 60% 50%; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,14,18,.45) 0%, rgba(12,14,18,0) 26%, rgba(12,14,18,0) 42%, rgba(12,14,18,.78) 100%); }
-  .door { position: absolute; inset: 0; z-index: 3; background: repeating-linear-gradient(180deg, #3b4048 0 calc(12.5% - 2px), #2a2e34 calc(12.5% - 2px) 12.5%); }
-  .door::after { content: ""; position: absolute; left: 50%; bottom: 7%; width: 120px; height: 6px; margin-left: -60px; border-radius: 3px; background: #1d2025; }
-  .hero .in { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(28px, 6vh, 64px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; }
-  .hero h1 { font-size: clamp(44px, 6.2vw, 96px); max-width: 13ch; }
-  .hero .side { max-width: 380px; display: grid; gap: 18px; }
-  .hero .side p { font-size: 17px; color: rgba(255,255,255,.88); }
+  /* primul ecran: fațada lor (firma bleumarin), ușa de garaj se ridică și se vede hala */
+  section.hero { position: relative; height: 100svh; padding: 72px 0 0; min-height: 600px; padding-top: 72px; display: flex; flex-direction: column; background: var(--hall); }
+  .sign { flex: none; height: 76px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; gap: clamp(18px, 3.4vw, 54px); font: 600 clamp(13px, 1.5vw, 22px) "Chakra Petch", sans-serif; letter-spacing: .04em; white-space: nowrap; overflow: hidden; }
+  .sign img { height: 44px; width: auto; }
+  .bay { position: relative; flex: 1; overflow: hidden; }
+  .bay picture, .bay picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bay picture img { object-position: 50% 30%; }
+  .bay::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(238,240,242,.97) 0%, rgba(238,240,242,.9) 34%, rgba(238,240,242,0) 62%); }
+  .door { position: absolute; inset: 0; z-index: 3; background: repeating-linear-gradient(180deg, #7d838c 0 calc(14.28% - 3px), #5f656e calc(14.28% - 3px) 14.28%); }
+  .door::after { content: ""; position: absolute; left: 50%; bottom: 8%; width: 140px; height: 8px; margin-left: -70px; background: #4a4f57; }
+  .hero .in { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(26px, 5vh, 56px); }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 88px); max-width: 15ch; }
+  .hero .sub { margin-top: 16px; font-size: 19px; color: var(--ink2); max-width: 46ch; }
+  .hero .btns { margin-top: 24px; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 4px; font-weight: 600; font-size: 16px; transition: background .25s, color .25s; }
+  .btn { display: inline-flex; align-items: center; height: 54px; padding: 0 26px; clip-path: var(--cut); font: 600 16px "Chakra Petch", sans-serif; letter-spacing: .02em; transition: background .25s, color .25s; }
   .btn.red { background: var(--red); color: #fff; }
-  .btn.red:hover { background: #c92921; }
-  .btn.ghost { border: 1.5px solid currentColor; }
-  .btn.ghost:hover { background: #fff; color: var(--ink); }
-  .note { font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.8); border-top: 1px solid rgba(255,255,255,.28); padding-top: 14px; }
-  .note b { color: #fff; font-weight: 600; }
+  .btn.red:hover { background: #a9372a; }
+  .btn.ghost { background: var(--ink); color: #fff; }
+  .btn.ghost:hover { background: #071736; }
+  .note { margin-top: 18px; font-size: 15px; color: var(--ink2); }
+  .note b { color: var(--red); font-weight: 600; }
 
   /* linia de aliniere dintre secțiuni (ca laserul de la direcția roților) */
   .laser { position: relative; height: 1px; margin: 0 var(--pad); }
@@ -78,7 +77,6 @@
   .laser.on::before, .laser.on::after { opacity: 1; }
 
   section { padding: clamp(72px, 11vw, 150px) var(--pad); }
-  .kick { font-size: 15px; color: var(--ink2); margin-bottom: 22px; }
   h2 { font-size: clamp(34px, 4.6vw, 68px); max-width: 16ch; }
 
   /* intro */
@@ -99,7 +97,7 @@
   .rows p { margin-top: 10px; font-size: 17px; max-width: 46ch; color: inherit; }
   .rows li.on p { color: var(--ink2); }
   .rows .th { display: none; }
-  .rows .price { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--red); }
+  .rows .price { display: inline-block; margin-top: 12px; font: 600 15px "Chakra Petch", sans-serif; color: var(--red); }
   .stick { position: sticky; top: 96px; height: calc(100vh - 140px); max-height: 720px; overflow: hidden; background: var(--hall); }
   .stick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s, transform 1.4s cubic-bezier(.2,.7,.2,1); }
   .stick img.on { opacity: 1; transform: scale(1); }
@@ -109,18 +107,19 @@
   .tyre .ph { aspect-ratio: 4/3; overflow: hidden; }
   .tyre .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; }
   .tyre p { margin-top: 24px; max-width: 44ch; color: var(--ink2); }
-  .tyre .free { display: inline-block; margin-top: 28px; padding: 10px 14px; background: var(--red); color: #fff; font-weight: 600; font-size: 15px; border-radius: 4px; }
+  .tyre .free { display: inline-block; margin-top: 28px; padding: 12px 20px; background: var(--red); color: #fff; font: 600 16px "Chakra Petch", sans-serif; clip-path: var(--cut); }
 
   /* flote */
   .fleet { position: relative; color: #fff; background: var(--ink); overflow: hidden; padding: 0; }
-  .fleet .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+  .fleet .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22; mix-blend-mode: luminosity; }
+  .fleet h2 { color: #fff; }
   .fleet .in { position: relative; padding: clamp(80px, 12vw, 170px) var(--pad); display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; }
-  .fleet .kick { color: rgba(255,255,255,.7); }
   .fleet .lead { margin-top: 22px; font-size: 19px; max-width: 40ch; color: rgba(255,255,255,.86); }
   .fleet ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.25); }
   .fleet li { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.25); font-size: 18px; display: flex; gap: 14px; align-items: baseline; }
   .fleet li::before { content: ""; flex: none; width: 14px; height: 1px; background: var(--red); transform: translateY(-5px); }
   .fleet .btns { margin-top: 30px; }
+  .fleet .btn.red:hover { background: #fff; color: var(--ink); }
 
   /* hala */
   .hall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
@@ -134,21 +133,19 @@
 
   /* contact */
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); border-top: 1px solid var(--line); }
-  .tel { display: block; margin-top: 30px; font-weight: 700; font-stretch: 112%; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; color: var(--ink); }
+  .tel { display: block; margin-top: 30px; font-family: "Chakra Petch", sans-serif; font-weight: 600; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; color: var(--ink); }
   .tel:hover { color: var(--red); }
   .contact .btns { margin-top: 28px; }
-  .contact .btn.ghost { color: var(--ink); }
-  .contact .btn.ghost:hover { background: var(--ink); color: #fff; }
   .det { margin: 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--line); }
   .det dt, .det dd { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .det dt { color: var(--ink2); font-size: 15px; padding-right: 28px; }
   .det dd a { border-bottom: 1px solid var(--line); }
   .map { margin-top: 24px; aspect-ratio: 16/10; background: var(--hall); display: grid; place-items: center; position: relative; overflow: hidden; }
-  .map button { font: 600 15px "Archivo", sans-serif; background: var(--paper); border: 1px solid var(--line); height: 46px; padding: 0 18px; border-radius: 4px; cursor: pointer; }
+  .map button { font: 600 15px "Chakra Petch", sans-serif; background: var(--ink); color: #fff; border: 0; height: 48px; padding: 0 22px; clip-path: var(--cut); cursor: pointer; }
   .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
   footer { background: var(--ink); color: rgba(255,255,255,.7); padding: 44px var(--pad) 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px; }
-  footer .brand { color: #fff; }
+  footer .brand img { height: 36px; }
 
   .bar { display: none; }
   :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
@@ -156,16 +153,24 @@
   @media (max-width: 899px) {
     body { font-size: 17px; }
     .top nav, .top .call { display: none; }
-    .mb { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1.5px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 600 15px "Archivo", sans-serif; }
+    .mb { display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border: 0; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); background: var(--ink); color: #fff; font: 600 15px "Chakra Petch", sans-serif; }
+    .brand img { height: 34px; }
+    .top { height: 64px; }
+    section.hero { padding: 64px 0 0; }
+    .bay::after { background: linear-gradient(0deg, rgba(238,240,242,.98) 0%, rgba(238,240,242,.93) 52%, rgba(238,240,242,0) 74%); }
+    .sign { height: 58px; font-size: 13px; gap: 16px; }
+    .sign span:first-child, .sign span:last-child { display: none; }
+    .sign img { height: 32px; }
+    .hero .sub { font-size: 17px; }
     .menu { display: flex; position: fixed; inset: 0; z-index: 49; background: var(--paper); color: var(--ink); padding: 96px var(--pad) 32px; display: flex; flex-direction: column; justify-content: space-between; visibility: hidden; opacity: 0; transition: opacity .4s, visibility .4s; }
     .menuOpen .menu { visibility: visible; opacity: 1; }
     .menuOpen .top { background: var(--paper); color: var(--ink); }
     .menu nav { display: grid; }
-    .menu nav a { font-weight: 700; font-stretch: 112%; font-size: 11vw; padding: 10px 0; border-bottom: 1px solid var(--line); --roll: var(--red); }
+    .menu nav a { font: 600 11vw "Chakra Petch", sans-serif; padding: 10px 0; border-bottom: 1px solid var(--line); --roll: var(--red); }
     .menu .mt { font-size: 15px; color: var(--ink2); }
-    .menu .mt a { display: block; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .menu .mt a { display: block; font: 600 26px "Chakra Petch", sans-serif; color: var(--ink); margin-bottom: 6px; }
     .hero .in { grid-template-columns: 1fr; gap: 22px; }
-    .hero h1 { font-size: clamp(40px, 11.4vw, 60px); }
+    .hero h1 { font-size: clamp(36px, 10.4vw, 54px); }
     .btn { height: 50px; padding: 0 18px; }
     .intro, .serv, .tyre, .contact, .fleet .in { grid-template-columns: 1fr; }
     .stick { display: none; }
@@ -180,9 +185,9 @@
     .fleet .in { padding-block: 72px; }
     .bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .45s var(--ease); }
     .bar.on { transform: none; }
-    .bar a { height: 48px; display: grid; place-items: center; border-radius: 4px; font-weight: 600; }
+    .bar a { height: 48px; display: grid; place-items: center; clip-path: var(--cut); font: 600 16px "Chakra Petch", sans-serif; }
     .bar a:first-child { background: var(--red); color: #fff; }
-    .bar a:last-child { border: 1.5px solid var(--ink); }
+    .bar a:last-child { background: var(--ink); color: #fff; }
     footer { padding-bottom: 96px; }
   }
   @media (prefers-reduced-motion: reduce) { .door { display: none; } *, *::before, *::after { transition-duration: .01ms !important; } }
@@ -190,7 +195,7 @@
 </head>
 <body>
 <header class="top" id="top">
-  <a class="brand" href="#" aria-label="Fix Car Satu Mare, sus"><b>FIX <i>CAR</i></b><span>Satu Mare</span></a>
+  <a class="brand" href="#" aria-label="Fix Car Satu Mare, sus"><img src="img/logo.webp" alt="Fix Car" width="440" height="188"></a>
   <nav aria-label="Meniu">
     <a href="#servicii">Servicii</a><a href="#anvelope">Anvelope</a><a href="#flote">Flote</a><a href="#contact">Contact</a>
   </nav>
@@ -205,16 +210,17 @@
 </div>
 
 <main>
-  <section class="hero" style="padding:0">
-    <picture>
-      <source media="(max-width: 699px)" srcset="img/f3-m.webp">
-      <img src="img/f3.webp" alt="Mercedes roșu ridicat pe elevator în hala Fix Car" fetchpriority="high">
-    </picture>
-    <div class="door" id="door" aria-hidden="true"></div>
-    <div class="in">
-      <h1 class="rvl">Cel mai modern service auto din Satu Mare.</h1>
-      <div class="side">
-        <p class="hp">Mecanică, diagnoză, electrică, anvelope și direcție roți, pe Strada Magnoliei 50.</p>
+  <section class="hero">
+    <div class="sign" aria-hidden="true"><span>JANTAT-DEJANTAT</span><span>DIAGNOZĂ</span><img src="img/logo-alb.webp" alt=""><span>DIRECȚIE ROȚI</span><span>SERVICE AUTO</span></div>
+    <div class="bay">
+      <picture>
+        <source media="(max-width: 699px)" srcset="img/f8-m.webp">
+        <img src="img/f8.webp" alt="Hala Fix Car: elevatoare, aparate de vulcanizare și un Audi la verificare" fetchpriority="high">
+      </picture>
+      <div class="door" id="door" aria-hidden="true"></div>
+      <div class="in">
+        <h1 class="rvl">Cel mai modern service auto din Satu Mare.</h1>
+        <p class="sub hp">Mecanică, diagnoză, electrică, anvelope și direcție roți, pe Strada Magnoliei 50.</p>
         <div class="btns hp">
           <a class="btn red" href="tel:+40756010484">Sunați: 0756 010 484</a>
           <a class="btn ghost" href="https://wa.me/40756010484?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20o%20program%C4%83re%20la%20Fix%20Car." target="_blank" rel="noopener">WhatsApp</a>
@@ -237,7 +243,6 @@
 
   <section class="serv" id="servicii">
     <div>
-      <p class="kick tx">Servicii</p>
       <h2 class="rvl">Tot ce are nevoie mașina, într-un singur loc.</h2>
       <ul class="rows" id="rows">
         <li data-i="0"><div><h3 class="tx">Mecanică și revizii</h3><p class="tx">Schimb de ulei și filtre, frâne, motor, cutie de viteze și sistemul de direcție.</p></div><img class="th" src="img/f6-m.webp" alt="" loading="lazy"></li>
@@ -261,7 +266,6 @@
   <section class="tyre" id="anvelope">
     <div class="ph rv"><img src="img/f3.webp" alt="Roțile unei mașini ridicate pe elevator" loading="lazy"></div>
     <div>
-      <p class="kick tx">Anvelope</p>
       <h2 class="rvl">Montajul e gratuit la anvelopele cumpărate de la noi.</h2>
       <p class="tx">Vă ajutăm să alegeți anvelopele potrivite pentru mașina dumneavoastră. Pe cele de sezon le puteți lăsa la noi, în hotelul pentru anvelope, contra cost.</p>
       <span class="free rv">Montaj gratuit</span>
@@ -272,7 +276,6 @@
     <img class="bg" src="img/f4.webp" alt="" loading="lazy">
     <div class="in">
       <div>
-        <p class="kick tx">Pentru firme</p>
         <h2 class="rvl">Aveți o flotă de mașini? Avem grijă de ea.</h2>
         <p class="lead tx">Dumneavoastră vă ocupați de afacere, noi ținem mașinile în mișcare.</p>
         <div class="btns rv"><a class="btn red" href="tel:+40756010484">Cereți o ofertă pentru flotă</a></div>
@@ -297,7 +300,6 @@
 
   <section class="contact" id="contact">
     <div>
-      <p class="kick tx">Programări</p>
       <h2 class="rvl">Sunați și vă spunem când puteți veni.</h2>
       <a class="tel rv" href="tel:+40756010484">0756 010 484</a>
       <div class="btns rv">
@@ -318,7 +320,7 @@
 </main>
 
 <footer>
-  <span class="brand"><b>FIX <i>CAR</i></b><span>Satu Mare</span></span>
+  <span class="brand"><img src="img/logo-alb.webp" alt="Fix Car" loading="lazy"></span>
   <span>Demo realizat de RTWEB pentru Fix Car. Pozele sunt de pe pagina de Facebook Fix Car.</span>
 </footer>
 
@@ -335,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // header alb după primul ecran, bara de jos pe telefon
   const top = $("#top"), bar = $("#bar");
-  const onScroll = () => { top.classList.toggle("on", scrollY > 40); bar.classList.toggle("on", scrollY > innerHeight * .8); };
+  const onScroll = () => { bar.classList.toggle("on", scrollY > innerHeight * .8); };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   // meniul pe telefon
@@ -378,11 +380,11 @@ document.addEventListener("DOMContentLoaded", () => {
   gsap.set(h1w, { yPercent: 115 }); gsap.set(".hp", { opacity: 0, y: 16 });
   gsap.timeline({ delay: .25 })
     .to("#door", { yPercent: -100, duration: 1.5, ease: "expo.inOut" })
-    .from(".hero picture img", { scale: 1.12, duration: 2.2, ease: "expo.out" }, .4)
+    .from(".bay picture img", { scale: 1.12, duration: 2.2, ease: "expo.out" }, .4)
     .to(h1w, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: .06 }, 1.05)
     .to(".hp", { opacity: 1, y: 0, duration: .9, ease: "power3.out", stagger: .1 }, 1.4)
     .add(() => $("#door").remove());
-  gsap.to(".hero picture", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(".bay picture", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
   $$("main .rvl").forEach((el) => { if (el.closest(".hero")) return; const ws = split(el);
     gsap.from(ws, { yPercent: 115, duration: 1.05, ease: "expo.out", stagger: .05, scrollTrigger: { trigger: el, start: "top 88%" } }); });
