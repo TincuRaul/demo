@@ -6,193 +6,209 @@
 <title>Fix Car Satu Mare | Service auto, Strada Magnoliei 50</title>
 <meta name="description" content="Service auto în Satu Mare: mecanică, diagnoză, electrică, vulcanizare, direcție roți, AC. Strada Magnoliei 50, programări la 0756 010 484.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0d2555">
 <link rel="preload" href="fonts/Satoshi-Bold.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" as="image" href="img/f8.webp" media="(min-width: 700px)">
-<link rel="preload" as="image" href="img/f8-m.webp" media="(max-width: 699px)">
+<link rel="preload" as="image" href="img/f3.webp" media="(min-width: 700px)">
+<link rel="preload" as="image" href="img/f3-m.webp" media="(max-width: 699px)">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js" defer></script>
 <style>
   @font-face { font-family: "Satoshi"; src: url(fonts/Satoshi-Regular.otf) format("opentype"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Satoshi"; src: url(fonts/Satoshi-Medium.otf) format("opentype"); font-weight: 500; font-display: swap; }
   @font-face { font-family: "Satoshi"; src: url(fonts/Satoshi-Bold.otf) format("opentype"); font-weight: 700; font-display: swap; }
-  :root {
-    --ink: #0d2555; --ink2: #4b5672; --mute: #a3aabb; --paper: #ffffff; --hall: #eef0f2; --line: #dfe2e6;
-    --blue: #0d2555; --red: #c84533; --pad: clamp(18px, 4vw, 56px);
-    --ease: cubic-bezier(.76,0,.24,1);
-  }
+  :root { --navy: #0d2555; --navy2: #081a3f; --red: #c84533; --paper: #fff; --grey: #eceef1; --text: #33405c; --line: rgba(13,37,85,.14); --wl: rgba(255,255,255,.18); --pad: clamp(18px, 4.4vw, 64px); --ease: cubic-bezier(.76,0,.24,1); }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 "Satoshi", system-ui, sans-serif; overflow-x: clip; touch-action: pan-y pinch-zoom; }
+  body { margin: 0; background: var(--navy); color: var(--text); font: 400 18px/1.55 "Satoshi", system-ui, sans-serif; overflow-x: clip; touch-action: pan-y pinch-zoom; }
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  h1, h2, h3 { margin: 0; font-family: "Satoshi", sans-serif; font-weight: 700; letter-spacing: -.025em; line-height: 1.04; color: var(--ink); }
-  p { margin: 0; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-weight: 700; letter-spacing: -.03em; line-height: 1.02; color: var(--navy); }
   .lm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .2em; margin-bottom: -.2em; }
   .lm > span { display: inline-block; }
+  .dark, .dark h2, .dark h3 { color: #fff; }
+
+  /* butoanele alese de Raul la Thermostar: contur, iar la hover o bandă înclinată îl umple */
+  .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; isolation: isolate; overflow: hidden; min-height: 54px; padding: 0 26px; border: 2px solid var(--red); color: var(--red); font: 700 15px/1 "Satoshi"; text-transform: uppercase; letter-spacing: .02em; transition: color .5s; }
+  .btn::before { content: ""; position: absolute; top: 0; left: -40px; width: 0; height: 100%; transform: skewX(45deg); background: var(--red); z-index: -1; transition: width .5s; }
+  .btn:hover { color: #fff; } .btn:hover::before { width: 160%; }
+  .btn.full { background: var(--red); color: #fff; } .btn.full::before { background: var(--navy2); }
+  .btn.light { border-color: #fff; color: #fff; } .btn.light::before { background: #fff; } .btn.light:hover { color: var(--navy); }
+  .btn.navy { border-color: var(--navy); color: var(--navy); } .btn.navy::before { background: var(--navy); } .btn.navy:hover { color: #fff; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
   /* întorsătura literelor din meniu */
   .roll { display: inline-block; white-space: nowrap; }
   .roll .l { display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.12; padding-bottom: .06em; margin-bottom: -.06em; }
-  .roll .l > span { display: inline-block; text-shadow: 0 1.18em 0 var(--roll, currentColor); transition: transform .75s var(--ease); transition-delay: calc(var(--d) * 1ms); }
+  .roll .l > span { display: inline-block; text-shadow: 0 1.18em 0 var(--red); transition: transform .75s var(--ease); transition-delay: calc(var(--d) * 1ms); }
   .roll .sp { display: inline-block; width: .28em; }
   @media (hover: hover) { a:hover .roll .l > span { transform: translateY(-1.18em); } }
   .roll.go .l > span { transform: translateY(-1.18em); }
 
-  /* header */
-  .top { position: fixed; inset: 0 0 auto; z-index: 50; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--pad); background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); }
-  .brand img { height: 40px; width: auto; }
-  .top nav { display: flex; gap: 36px; font: 500 15px "Satoshi", sans-serif; }
-  .top nav a { --roll: var(--red); }
-  .call { font: 700 16px "Satoshi", sans-serif; --roll: var(--red); }
+  /* header: transparent peste poze, bleumarin după scroll */
+  .top { position: fixed; inset: 0 0 auto; z-index: 50; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--pad); color: #fff; transition: background .4s, height .4s; }
+  .top.on { background: var(--navy); height: 66px; }
+  .brand img { height: 42px; width: auto; }
+  .top nav { display: flex; gap: 38px; font-weight: 500; font-size: 16px; }
+  .call { font-weight: 700; font-size: 17px; }
   .mb, .menu { display: none; }
 
-  /* primul ecran: fațada lor (firma bleumarin), ușa de garaj se ridică și se vede hala */
-  section.hero { position: relative; height: 100svh; padding: 72px 0 0; min-height: 600px; padding-top: 72px; display: flex; flex-direction: column; background: var(--hall); }
-  .bay { position: relative; flex: 1; overflow: hidden; }
-  .bay picture, .bay picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .bay picture img { object-position: 50% 30%; }
-  .bay::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(238,240,242,.97) 0%, rgba(238,240,242,.9) 34%, rgba(238,240,242,0) 62%); }
-  .door { position: absolute; inset: 0; z-index: 3; background: repeating-linear-gradient(180deg, #7d838c 0 calc(14.28% - 3px), #5f656e calc(14.28% - 3px) 14.28%); }
-  .door::after { content: ""; position: absolute; left: 50%; bottom: 8%; width: 140px; height: 8px; margin-left: -70px; background: #4a4f57; }
-  .hero .in { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(26px, 5vh, 56px); }
-  .hero h1 { font-size: clamp(42px, 5.6vw, 88px); max-width: 12ch; }
-  .hero .sub { margin-top: 16px; font-size: 19px; color: var(--ink2); max-width: 46ch; }
-  .hero .btns { margin-top: 24px; }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: 10px; font: 700 16px "Satoshi", sans-serif; transition: background .25s, color .25s; }
-  .btn.red { background: var(--red); color: #fff; }
-  .btn.red:hover { background: #a9372a; }
-  .btn.ghost { background: var(--ink); color: #fff; }
-  .btn.ghost:hover { background: #071736; }
-  .note { margin-top: 18px; font-size: 15px; color: var(--ink2); }
-  .note b { color: var(--red); font-weight: 700; }
+  /* primul ecran */
+  .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; color: #fff; background: var(--navy2); }
+  .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
+  .hero .bg.on { opacity: 1; animation: kb 7s ease-out both; }
+  @keyframes kb { from { transform: scale(1.08); } to { transform: scale(1); } }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,26,63,.55) 0%, rgba(8,26,63,.1) 26%, rgba(8,26,63,.25) 50%, rgba(8,26,63,.9) 86%, rgba(8,26,63,.96) 100%); }
+  .heroIn { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(30px, 6vh, 60px); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: end; }
+  .hero h1 { color: #fff; font-size: clamp(46px, 5.8vw, 92px); max-width: 10.5ch; }
+  .lead { margin-top: 20px; font-size: 20px; line-height: 1.4; max-width: 40ch; color: rgba(255,255,255,.88); }
+  .cycle { display: block; min-height: 1.4em; font-weight: 700; color: #fff; }
+  .cycle .ch { display: inline-block; }
+  .hero .btns { margin-top: 26px; }
+  .card { background: var(--red); color: #fff; padding: 22px 24px 24px; }
+  .card small { display: block; font-size: 14px; opacity: .85; }
+  .card b { display: block; margin-top: 8px; font-size: 40px; line-height: 1; letter-spacing: -.03em; }
+  .card p { margin-top: 10px; font-size: 15px; line-height: 1.45; color: rgba(255,255,255,.9); }
+  .dots { position: absolute; z-index: 2; right: var(--pad); top: 50%; display: grid; gap: 10px; transform: translateY(-50%); }
+  .dots i { width: 3px; height: 26px; background: rgba(255,255,255,.3); transition: background .4s; }
+  .dots i.on { background: #fff; }
 
-  /* linia de aliniere dintre secțiuni (ca laserul de la direcția roților) */
-  .laser { position: relative; height: 1px; margin: 0 var(--pad); }
-  .laser i { position: absolute; inset: 0; background: var(--red); transform: scaleX(0); }
-  .laser::before, .laser::after { content: ""; position: absolute; top: -5px; width: 1px; height: 11px; background: var(--red); opacity: 0; transition: opacity .4s .9s; }
-  .laser::before { left: 0; } .laser::after { right: 0; }
-  .laser.on::before, .laser.on::after { opacity: 1; }
+  section { padding: clamp(80px, 11vw, 150px) var(--pad); }
+  h2 { font-size: clamp(36px, 4.8vw, 72px); max-width: 15ch; }
 
-  section { padding: clamp(72px, 11vw, 150px) var(--pad); }
-  h2 { font-size: clamp(34px, 4.6vw, 68px); max-width: 16ch; }
-
-  /* intro */
-  .intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
-  .intro .big { font-weight: 400; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.22; letter-spacing: -.01em; }
-  .intro .ph { position: relative; padding-bottom: 18%; }
+  /* intro, pe alb, scurt */
+  .intro { background: var(--paper); display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(36px, 6vw, 100px); align-items: center; }
+  .intro p { margin-top: 26px; font-size: 20px; max-width: 42ch; }
+  .intro .ph { position: relative; padding-bottom: 16%; }
   .intro .ph .a { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
-  .intro .ph .b { position: absolute; right: -2%; bottom: 0; width: 52%; aspect-ratio: 3/2; object-fit: cover; border: 8px solid var(--paper); }
-  .intro .ph figcaption { position: absolute; left: 0; bottom: 4px; font-size: 13px; color: var(--ink2); max-width: 40%; }
+  .intro .ph .b { position: absolute; left: -9%; bottom: 0; width: 48%; aspect-ratio: 4/3; object-fit: cover; border: 10px solid var(--paper); }
 
-  /* servicii */
-  .serv { background: var(--hall); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
-  .serv h2 { margin-bottom: 40px; }
-  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .rows li { padding: 26px 0 24px; border-bottom: 1px solid #d3d7dd; color: var(--mute); transition: color .45s; cursor: default; }
-  .rows li.on { color: var(--ink); }
-  .rows h3 { font-size: clamp(26px, 2.6vw, 40px); }
-  .rows p { margin-top: 10px; font-size: 17px; max-width: 46ch; color: inherit; }
-  .rows li.on p { color: var(--ink2); }
+  /* servicii, pe bleumarin */
+  .serv { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 100px); }
+  .serv h2 { margin-bottom: 44px; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--wl); }
+  .rows li { padding: 26px 0 24px; border-bottom: 1px solid var(--wl); color: rgba(255,255,255,.32); transition: color .45s; }
+  .rows li h3 { color: inherit; font-size: clamp(28px, 2.8vw, 42px); transition: transform .5s var(--ease); }
+  .rows li p { margin-top: 10px; font-size: 17px; max-width: 46ch; }
+  .rows li.on { color: #fff; } .rows li.on p { color: rgba(255,255,255,.78); }
+  .rows li.on h3 { transform: translateX(14px); }
+  .rows .price { display: inline-block; margin-top: 12px; padding: 6px 10px; background: var(--red); color: #fff; font-weight: 700; font-size: 14px; }
   .rows .th { display: none; }
-  .rows .price { display: inline-block; margin-top: 12px; font: 700 15px "Satoshi", sans-serif; color: var(--red); }
-  .stick { position: sticky; top: 96px; height: calc(100vh - 140px); max-height: 720px; overflow: hidden; background: #dfe2e6; }
-  .stick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s, transform 1.4s cubic-bezier(.2,.7,.2,1); }
-  .stick img.on { opacity: 1; transform: scale(1); }
+  .stick { position: sticky; top: 100px; height: calc(100vh - 150px); max-height: 720px; overflow: hidden; background: var(--navy2); }
+  .stick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 0 100% 0); transition: clip-path .9s var(--ease); }
+  .stick img.on { clip-path: inset(0 0 0 0); z-index: 1; }
 
-  /* anvelope */
-  .tyre { background: var(--red); color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .tyre .ph { aspect-ratio: 4/3; overflow: hidden; }
-  .tyre .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; }
+  /* verificarea dinainte de drum (din postarea lor): bifele se trag cu pixul */
+  .check { background: var(--grey); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 100px); align-items: center; }
+  .check p.l2 { margin-top: 22px; font-size: 19px; max-width: 40ch; }
+  .list { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .list li { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 24px; font-weight: 700; color: var(--navy); letter-spacing: -.02em; }
+  .list svg { flex: none; width: 34px; height: 34px; }
+  .list .box { fill: none; stroke: var(--navy); stroke-width: 2.2; }
+  .list .tick { fill: none; stroke: var(--red); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; }
+  .check .ph { aspect-ratio: 4/5; overflow: hidden; }
+  .check .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  .check .btns { margin-top: 32px; }
+
+  /* anvelope, pe roșul din logo */
+  .tyre { background: var(--red); color: #fff; display: grid; grid-template-columns: auto 1fr; gap: clamp(36px, 7vw, 120px); align-items: center; }
+  .tyre .zero { font-size: clamp(120px, 17vw, 260px); font-weight: 700; line-height: .82; letter-spacing: -.06em; color: #fff; }
+  .tyre .zero small { display: block; font-size: 22px; letter-spacing: -.01em; margin-top: 18px; font-weight: 500; }
   .tyre h2 { color: #fff; }
-  .tyre p { margin-top: 24px; max-width: 44ch; color: rgba(255,255,255,.82); }
-  .tyre .free { display: inline-block; margin-top: 28px; padding: 12px 20px; background: #fff; color: var(--red); font: 700 16px "Satoshi", sans-serif; border-radius: 10px; }
+  .tyre p { margin-top: 22px; font-size: 19px; max-width: 46ch; color: rgba(255,255,255,.88); }
 
   /* flote */
-  .fleet { position: relative; color: #fff; background: var(--ink); overflow: hidden; padding: 0; }
-  .fleet .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22; mix-blend-mode: luminosity; }
-  .fleet h2 { color: #fff; }
-  .fleet .in { position: relative; padding: clamp(80px, 12vw, 170px) var(--pad); display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; }
-  .fleet .lead { margin-top: 22px; font-size: 19px; max-width: 40ch; color: rgba(255,255,255,.86); }
-  .fleet ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.25); }
-  .fleet li { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.25); font-size: 18px; display: flex; gap: 14px; align-items: baseline; }
-  .fleet li::before { content: ""; flex: none; width: 14px; height: 1px; background: var(--red); transform: translateY(-5px); }
-  .fleet .btns { margin-top: 30px; }
-  .fleet .btn.red:hover { background: #fff; color: var(--ink); }
+  .fleet { position: relative; overflow: hidden; padding: 0; background: var(--navy2); }
+  .fleet .bg { position: absolute; inset: 0; width: 100%; height: 115%; object-fit: cover; opacity: .32; }
+  .fleet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,26,63,.95) 0%, rgba(8,26,63,.6) 55%, rgba(8,26,63,.3) 100%); }
+  .fleet .in { position: relative; z-index: 1; padding: clamp(90px, 13vw, 180px) var(--pad); display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: end; }
+  .fleet .l2 { margin-top: 22px; font-size: 20px; max-width: 38ch; color: rgba(255,255,255,.85); }
+  .fleet ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--wl); }
+  .fleet li { padding: 17px 0; border-bottom: 1px solid var(--wl); font-size: 19px; color: #fff; }
+  .fleet li span { color: var(--red); font-weight: 700; margin-right: 12px; }
+  .fleet .btns { margin-top: 32px; }
 
   /* hala */
-  .hall { background: var(--hall); display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
-  .hall h2 { grid-column: 1 / 7; margin-bottom: 30px; }
+  .hall { background: var(--paper); }
+  .hall .grid { margin-top: 44px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
   .hall figure { margin: 0; overflow: hidden; }
   .hall figure img { width: 100%; height: 100%; object-fit: cover; }
   .hall .g1 { grid-column: 1 / 8; aspect-ratio: 3/2; }
-  .hall .g2 { grid-column: 8 / 13; aspect-ratio: 4/5; align-self: end; }
-  .hall .g3 { grid-column: 3 / 9; aspect-ratio: 3/2; margin-top: 14px; }
-  .hall .cap { grid-column: 9 / 13; align-self: end; font-size: 15px; color: var(--ink2); padding-bottom: 6px; }
+  .hall .g2 { grid-column: 8 / 13; aspect-ratio: auto; }
+  .hall .g3 { grid-column: 1 / 6; aspect-ratio: 4/3; }
+  .hall .g4 { grid-column: 6 / 13; aspect-ratio: auto; }
 
-  /* contact */
-  .contact { align-items: start; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); border-top: 1px solid var(--line); }
-  .tel { display: block; margin-top: 30px; font-family: "Satoshi", sans-serif; font-weight: 700; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; color: var(--ink); }
+  /* contact, pe bleumarin, fără goluri */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 100px); align-items: stretch; }
+  .tel { display: block; margin-top: 26px; font-size: clamp(44px, 5.8vw, 86px); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: #fff; transition: color .3s; }
   .tel:hover { color: var(--red); }
   .contact .btns { margin-top: 28px; }
-  .det { margin: 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--line); }
-  .det dt, .det dd { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .det dt { color: var(--ink2); font-size: 15px; padding-right: 28px; }
-  .det dd a { border-bottom: 1px solid var(--line); }
-  .map { margin-top: 24px; aspect-ratio: 16/7; background: var(--hall); display: grid; place-items: center; position: relative; overflow: hidden; }
-  .map button { font: 700 15px "Satoshi", sans-serif; background: var(--ink); color: #fff; border: 0; height: 48px; padding: 0 22px; border-radius: 10px; cursor: pointer; }
+  .det { margin: 40px 0 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--wl); color: #fff; }
+  .det dt, .det dd { margin: 0; padding: 15px 0; border-bottom: 1px solid var(--wl); }
+  .det dt { color: rgba(255,255,255,.6); font-size: 15px; padding-right: 28px; }
+  .map { position: relative; min-height: 420px; background: var(--navy2) url(img/f6-m.webp) center/cover; display: grid; place-items: center; overflow: hidden; }
+  .map::before { content: ""; position: absolute; inset: 0; background: rgba(8,26,63,.6); }
+  .map button { position: relative; font: 700 15px "Satoshi"; text-transform: uppercase; background: #fff; color: var(--navy); border: 0; min-height: 52px; padding: 0 24px; cursor: pointer; }
   .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-  footer { background: var(--ink); color: rgba(255,255,255,.7); padding: 44px var(--pad) 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px; }
-  footer .brand img { height: 36px; }
+  footer { background: var(--navy2); color: rgba(255,255,255,.6); padding: 40px var(--pad); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; }
+  footer img { height: 38px; width: auto; }
 
   .bar { display: none; }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
   @media (max-width: 899px) {
     body { font-size: 17px; }
-    .top nav, .top .call { display: none; }
-    .mb { display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font: 700 15px "Satoshi", sans-serif; }
+    .top { height: 64px; } .top.on { height: 60px; }
     .brand img { height: 34px; }
-    .top { height: 64px; }
-    section.hero { padding: 64px 0 0; }
-    .bay::after { background: linear-gradient(0deg, rgba(238,240,242,.98) 0%, rgba(238,240,242,.93) 52%, rgba(238,240,242,0) 74%); }
-    .hero .sub { font-size: 17px; }
-    .menu { display: flex; position: fixed; inset: 0; z-index: 49; background: var(--paper); color: var(--ink); padding: 96px var(--pad) 32px; display: flex; flex-direction: column; justify-content: space-between; visibility: hidden; opacity: 0; transition: opacity .4s, visibility .4s; }
+    .top nav, .top .call { display: none; }
+    .mb { display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border: 2px solid #fff; background: none; color: #fff; font: 700 14px "Satoshi"; text-transform: uppercase; }
+    .menu { display: flex; position: fixed; inset: 0; z-index: 49; background: var(--navy); color: #fff; padding: 96px var(--pad) 32px; flex-direction: column; justify-content: space-between; visibility: hidden; opacity: 0; transition: opacity .4s, visibility .4s; }
     .menuOpen .menu { visibility: visible; opacity: 1; }
-    .menuOpen .top { background: var(--paper); color: var(--ink); }
+    .menuOpen .top { background: var(--navy); }
     .menu nav { display: grid; }
-    .menu nav a { font: 700 11vw "Satoshi", sans-serif; padding: 10px 0; border-bottom: 1px solid var(--line); --roll: var(--red); }
-    .menu .mt { font-size: 15px; color: var(--ink2); }
-    .menu .mt a { display: block; font: 700 26px "Satoshi", sans-serif; color: var(--ink); margin-bottom: 6px; }
-    .hero .in { grid-template-columns: 1fr; gap: 22px; }
-    .hero h1 { font-size: clamp(36px, 10.4vw, 54px); }
-    .btn { height: 50px; padding: 0 18px; }
-    .intro, .serv, .tyre, .contact, .fleet .in { grid-template-columns: 1fr; }
+    .menu nav a { font-weight: 700; font-size: 12vw; letter-spacing: -.03em; padding: 8px 0; border-bottom: 1px solid var(--wl); }
+    .menu .mt { color: rgba(255,255,255,.7); font-size: 15px; }
+    .menu .mt a { display: block; color: #fff; font-weight: 700; font-size: 28px; margin-bottom: 4px; }
+    .heroIn { grid-template-columns: 1fr; gap: 20px; bottom: 24px; }
+    .hero h1 { font-size: clamp(40px, 11.6vw, 58px); }
+    .lead { font-size: 17px; margin-top: 14px; }
+    .hero .btns { margin-top: 18px; }
+    .btn { min-height: 50px; padding: 0 18px; font-size: 14px; }
+    .card { padding: 14px 16px; }
+    .card small { font-size: 13px; }
+    .card b { font-size: 26px; margin-top: 4px; }
+    .card p { margin-top: 4px; font-size: 13px; }
+    .dots { display: none; }
+    section { padding-block: 68px; }
+    .intro, .serv, .check, .tyre, .contact, .fleet .in { grid-template-columns: 1fr; }
+    .intro .ph .b { left: auto; right: 0; }
     .stick { display: none; }
-    .rows li { color: var(--ink); display: grid; grid-template-columns: 1fr 88px; gap: 16px; align-items: start; padding: 22px 0; }
-    .rows li p { color: var(--ink2); }
-    .rows .th { display: block; width: 88px; height: 88px; object-fit: cover; }
-    .rows h3 { font-size: 26px; }
-    .hall h2, .hall .g1, .hall .g2, .hall .g3, .hall .cap { grid-column: 1 / -1; }
-    .hall .g2 { aspect-ratio: 3/2; }
-    .hall .g3 { margin-top: 0; }
-    section { padding-block: 64px; }
-    .fleet .in { padding-block: 72px; }
-    .bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .45s var(--ease); }
+    .rows li { color: #fff; display: grid; grid-template-columns: 1fr 84px; gap: 16px; align-items: start; padding: 22px 0; }
+    .rows li p { color: rgba(255,255,255,.75); }
+    .rows li.on h3 { transform: none; }
+    .rows .th { display: block; width: 84px; height: 84px; object-fit: cover; }
+    .rows li h3 { font-size: 26px; }
+    .list { grid-template-columns: 1fr; }
+    .list li { font-size: 22px; }
+    .check .ph { aspect-ratio: 4/3; order: -1; }
+    .tyre .zero { font-size: 150px; }
+    .fleet .in { padding-block: 76px; }
+    .hall .g1, .hall .g2, .hall .g3, .hall .g4 { grid-column: 1 / -1; aspect-ratio: 3/2; }
+    .map { min-height: 260px; }
+    .bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--navy2); transform: translateY(110%); transition: transform .45s var(--ease); }
     .bar.on { transform: none; }
-    .bar a { height: 48px; display: grid; place-items: center; border-radius: 10px; font: 700 16px "Satoshi", sans-serif; }
+    .bar a { min-height: 48px; display: grid; place-items: center; font-weight: 700; font-size: 15px; text-transform: uppercase; }
     .bar a:first-child { background: var(--red); color: #fff; }
-    .bar a:last-child { background: var(--ink); color: #fff; }
+    .bar a:last-child { border: 2px solid #fff; color: #fff; }
     footer { padding-bottom: 96px; }
   }
-  @media (prefers-reduced-motion: reduce) { .door { display: none; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
 </style>
 </head>
 <body>
 <header class="top" id="top">
-  <a class="brand" href="#" aria-label="Fix Car Satu Mare, sus"><img src="img/logo.webp" alt="Fix Car" width="440" height="188"></a>
+  <a class="brand" href="#" aria-label="Fix Car Satu Mare, sus"><img src="img/logo-alb.webp" alt="Fix Car" width="440" height="188"></a>
   <nav aria-label="Meniu">
     <a href="#servicii">Servicii</a><a href="#anvelope">Anvelope</a><a href="#flote">Flote</a><a href="#contact">Contact</a>
   </nav>
@@ -207,116 +223,134 @@
 </div>
 
 <main>
-  <section class="hero">
-    <div class="bay">
-      <picture>
-        <source media="(max-width: 699px)" srcset="img/f8-m.webp">
-        <img src="img/f8.webp" alt="Hala Fix Car: elevatoare, aparate de vulcanizare și un Audi la verificare" fetchpriority="high">
-      </picture>
-      <div class="door" id="door" aria-hidden="true"></div>
-      <div class="in">
-        <h1 class="rvl">Cel mai modern service auto din Satu Mare.</h1>
-        <p class="sub hp">Mecanică, diagnoză, electrică, anvelope și direcție roți, pe Strada Magnoliei 50.</p>
-        <div class="btns hp">
-          <a class="btn red" href="tel:+40756010484">Sunați: 0756 010 484</a>
-          <a class="btn ghost" href="https://wa.me/40756010484?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20o%20program%C4%83re%20la%20Fix%20Car." target="_blank" rel="noopener">WhatsApp</a>
+  <section class="hero" style="padding:0">
+    <img class="bg on" data-d="img/f3.webp" data-m="img/f3-m.webp" alt="Mercedes roșu pe elevator în hala Fix Car" fetchpriority="high">
+    <img class="bg" data-d="img/f7.webp" data-m="img/f7-m.webp" alt="Mecanic Fix Car lucrând sub capotă">
+    <img class="bg" data-d="img/f2.webp" data-m="img/f2-m.webp" alt="Mecanic la aparatul de geometrie roți">
+    <img class="bg" data-d="img/f6.webp" data-m="img/f6-m.webp" alt="Hala Fix Car cu elevatoare">
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="heroIn">
+      <div>
+        <h1 id="h1">Cel mai modern service auto din Satu Mare.</h1>
+        <p class="lead" id="lead">Strada Magnoliei 50. Faceți o programare și veniți cu mașina.<span class="cycle" id="cycle" aria-live="off"></span></p>
+        <div class="btns" id="hb">
+          <a class="btn full" href="tel:+40756010484">Sunați: 0756 010 484</a>
+          <a class="btn light" href="https://wa.me/40756010484?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20o%20program%C4%83re%20la%20Fix%20Car." target="_blank" rel="noopener">WhatsApp</a>
         </div>
-        <p class="note hp" id="mos"><b>Până pe 23 decembrie:</b> la o reparație de minimum 800 de lei puteți câștiga premiul de 2.000 de lei.</p>
       </div>
+      <aside class="card" id="mos">
+        <small>Până pe 23 decembrie</small>
+        <b>2.000 lei</b>
+        <p>Premiul lui Moș Crăciun, la o reparație de minimum 800 de lei.</p>
+      </aside>
     </div>
   </section>
 
   <section class="intro">
-    <p class="big tx">O hală nouă, cu elevatoare noi și aparatură pentru diagnoză și geometrie. Aduceți mașina, o verificăm și vă spunem clar ce trebuie reparat.</p>
+    <div>
+      <h2 class="rvl">O hală nouă, cu aparatură nouă.</h2>
+      <p class="tx">Elevatoare, diagnoză pe calculator și geometrie 3D. Aduceți mașina, o verificăm și vă spunem clar ce trebuie reparat. Lucrăm pe orice marcă.</p>
+    </div>
     <figure class="ph rv" style="margin:0">
-      <img class="a" src="img/f6.webp" alt="Hala Fix Car cu două elevatoare și mașini în lucru" loading="lazy">
-      <img class="b" src="img/f2-m.webp" alt="Mecanic Fix Car la aparatul de geometrie roți" loading="lazy">
-      <figcaption class="tx">Service multimarcă: indiferent ce mașină conduceți.</figcaption>
+      <img class="a" src="img/f8.webp" alt="Hala Fix Car, curată, cu elevatoare și aparate de vulcanizare" loading="lazy">
+      <img class="b" src="img/f2-m.webp" alt="Mecanic Fix Car la aparatul de geometrie" loading="lazy">
     </figure>
   </section>
 
-  <div class="laser"><i></i></div>
-
-  <section class="serv" id="servicii">
+  <section class="serv dark" id="servicii">
     <div>
       <h2 class="rvl">Tot ce are nevoie mașina, într-un singur loc.</h2>
       <ul class="rows" id="rows">
-        <li data-i="0"><div><h3 class="tx">Mecanică și revizii</h3><p class="tx">Schimb de ulei și filtre, frâne, motor, cutie de viteze și sistemul de direcție.</p></div><img class="th" src="img/f6-m.webp" alt="" loading="lazy"></li>
-        <li data-i="1"><div><h3 class="tx">Diagnoză auto</h3><p class="tx">Citim erorile, verificăm parametrii motorului și vă dăm recomandări clare pentru reparație.</p></div><img class="th" src="img/f7-m.webp" alt="" loading="lazy"></li>
-        <li data-i="2"><div><h3 class="tx">Electrică auto</h3><p class="tx">Căutăm și reparăm problemele electrice ale mașinii.</p></div><img class="th" src="img/f7-m.webp" alt="" loading="lazy" style="object-position:30% 50%"></li>
-        <li data-i="3"><div><h3 class="tx">Vulcanizare</h3><p class="tx">Schimb de anvelope, jantat-dejantat, echilibrare și reparații de pene.</p></div><img class="th" src="img/f3-m.webp" alt="" loading="lazy" style="object-position:75% 70%"></li>
-        <li data-i="4"><div><h3 class="tx">Direcție roți</h3><p class="tx">Reglăm unghiul de fugă cu aparatură 3D, ca mașina să nu tragă într-o parte și anvelopele să nu se tocească pe o singură margine.</p></div><img class="th" src="img/f2-m.webp" alt="" loading="lazy"></li>
-        <li data-i="5"><div><h3 class="tx">AC, ozonizare, igienizare</h3><p class="tx">Încărcare cu freon, întreținerea instalației de aer condiționat și ozonizarea habitaclului.</p><span class="price">Între 60 și 600 de lei, după pachet</span></div><img class="th" src="img/f1-m.webp" alt="" loading="lazy" style="object-position:10% 70%"></li>
+        <li data-i="0"><div><h3>Mecanică și revizii</h3><p>Schimb de ulei și filtre, frâne, motor, cutie de viteze și sistemul de direcție.</p></div><img class="th" src="img/f6-m.webp" alt="" loading="lazy"></li>
+        <li data-i="1"><div><h3>Diagnoză auto</h3><p>Citim erorile, verificăm parametrii motorului și vă dăm recomandări clare pentru reparație.</p></div><img class="th" src="img/f7-m.webp" alt="" loading="lazy"></li>
+        <li data-i="2"><div><h3>Electrică auto</h3><p>Căutăm și reparăm problemele electrice ale mașinii.</p></div><img class="th" src="img/f1-m.webp" alt="" loading="lazy" style="object-position:20% 60%"></li>
+        <li data-i="3"><div><h3>Vulcanizare</h3><p>Schimb de anvelope, jantat-dejantat, echilibrare și reparații de pene.</p></div><img class="th" src="img/f3-m.webp" alt="" loading="lazy" style="object-position:75% 70%"></li>
+        <li data-i="4"><div><h3>Direcție roți</h3><p>Reglăm unghiul de fugă cu aparatură 3D, ca mașina să nu tragă într-o parte și anvelopele să nu se tocească pe o singură margine.</p></div><img class="th" src="img/f2-m.webp" alt="" loading="lazy"></li>
+        <li data-i="5"><div><h3>AC, ozonizare, igienizare</h3><p>Încărcare cu freon, întreținerea instalației de aer condiționat și ozonizarea habitaclului.</p><span class="price">Între 60 și 600 de lei, după pachet</span></div><img class="th" src="img/f1-m.webp" alt="" loading="lazy" style="object-position:8% 70%"></li>
       </ul>
     </div>
     <div class="stick" aria-hidden="true">
       <img src="img/f6.webp" alt="" loading="lazy">
       <img src="img/f7.webp" alt="" loading="lazy">
-      <img src="img/f7.webp" alt="" loading="lazy" style="object-position:20% 50%">
+      <img src="img/f1.webp" alt="" loading="lazy">
       <img src="img/f3.webp" alt="" loading="lazy" style="object-position:70% 60%">
       <img src="img/f2.webp" alt="" loading="lazy">
-      <img src="img/f1.webp" alt="" loading="lazy" style="object-position:12% 60%">
+      <img src="img/f8.webp" alt="" loading="lazy" style="object-position:70% 50%">
     </div>
+  </section>
+
+  <section class="check">
+    <div>
+      <h2 class="rvl">Plecați la drum? Verificăm mașina înainte.</h2>
+      <p class="l2 tx">O verificare făcută la timp vă scutește de surprize neplăcute pe traseu.</p>
+      <ul class="list" id="list">
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect class="box" x="2" y="2" width="30" height="30"/><path class="tick" d="M9 17.5l5.5 5.5L26 11"/></svg>Frâne</li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect class="box" x="2" y="2" width="30" height="30"/><path class="tick" d="M9 17.5l5.5 5.5L26 11"/></svg>Baterie</li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect class="box" x="2" y="2" width="30" height="30"/><path class="tick" d="M9 17.5l5.5 5.5L26 11"/></svg>Lichide</li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect class="box" x="2" y="2" width="30" height="30"/><path class="tick" d="M9 17.5l5.5 5.5L26 11"/></svg>Anvelope</li>
+      </ul>
+      <div class="btns rv"><a class="btn navy" href="tel:+40756010484">Programați o verificare</a></div>
+    </div>
+    <div class="ph rv"><img src="img/f1.webp" alt="Hala Fix Car pregătită pentru verificări" loading="lazy" style="object-position:30% 60%"></div>
   </section>
 
   <section class="tyre" id="anvelope">
-    <div class="ph rv"><img src="img/f3.webp" alt="Roțile unei mașini ridicate pe elevator" loading="lazy"></div>
+    <div class="zero rv">0 lei<small>montajul anvelopelor</small></div>
     <div>
       <h2 class="rvl">Montajul e gratuit la anvelopele cumpărate de la noi.</h2>
       <p class="tx">Vă ajutăm să alegeți anvelopele potrivite pentru mașina dumneavoastră. Pe cele de sezon le puteți lăsa la noi, în hotelul pentru anvelope, contra cost.</p>
-      <span class="free rv">Montaj gratuit</span>
     </div>
   </section>
 
-  <section class="fleet" id="flote">
+  <section class="fleet dark" id="flote">
     <img class="bg" src="img/f4.webp" alt="" loading="lazy">
     <div class="in">
       <div>
         <h2 class="rvl">Aveți o flotă de mașini? Avem grijă de ea.</h2>
-        <p class="lead tx">Dumneavoastră vă ocupați de afacere, noi ținem mașinile în mișcare.</p>
-        <div class="btns rv"><a class="btn red" href="tel:+40756010484">Cereți o ofertă pentru flotă</a></div>
+        <p class="l2 tx">Dumneavoastră vă ocupați de afacere, noi ținem mașinile în mișcare.</p>
+        <div class="btns rv"><a class="btn full" href="tel:+40756010484">Cereți o ofertă pentru flotă</a></div>
       </div>
-      <ul>
-        <li><span class="tx">Programări prioritare</span></li>
-        <li><span class="tx">Facturare simplificată</span></li>
-        <li><span class="tx">Reparații mecanice și electrice</span></li>
-        <li><span class="tx">Diagnoză și revizii</span></li>
-        <li><span class="tx">Vulcanizare și întreținere</span></li>
+      <ul class="rv">
+        <li><span>—</span>Programări prioritare</li>
+        <li><span>—</span>Facturare simplificată</li>
+        <li><span>—</span>Reparații mecanice și electrice</li>
+        <li><span>—</span>Diagnoză și revizii</li>
+        <li><span>—</span>Vulcanizare și întreținere</li>
       </ul>
     </div>
   </section>
 
   <section class="hall">
-    <h2 class="rvl">Hala noastră.</h2>
-    <figure class="g1 rv"><img src="img/f1.webp" alt="Hala Fix Car, curată, cu elevator și stație AC" loading="lazy"></figure>
-    <figure class="g2 rv"><img src="img/f5-m.webp" alt="Totemul Fix Car din fața service-ului" loading="lazy" style="object-position:62% 50%"></figure>
-    <figure class="g3 rv"><img src="img/f4.webp" alt="Fațada Fix Car: diagnoză, direcție roți, service auto" loading="lazy"></figure>
-    <p class="cap tx">Strada Magnoliei 50, Satu Mare. Intrați direct pe una dintre cele două uși.</p>
+    <h2 class="rvl">Hala de pe Strada Magnoliei 50.</h2>
+    <div class="grid">
+      <figure class="g1 rv"><img src="img/f1.webp" alt="Hala Fix Car cu elevator și stație AC" loading="lazy"></figure>
+      <figure class="g2 rv"><img src="img/f5-m.webp" alt="Totemul Fix Car" loading="lazy" style="object-position:62% 50%"></figure>
+      <figure class="g3 rv"><img src="img/f3-m.webp" alt="Mercedes pe elevator" loading="lazy"></figure>
+      <figure class="g4 rv"><img src="img/f4.webp" alt="Fațada Fix Car cu cele două uși" loading="lazy"></figure>
+    </div>
   </section>
 
-  <section class="contact" id="contact">
+  <section class="contact dark" id="contact">
     <div>
       <h2 class="rvl">Sunați și vă spunem când puteți veni.</h2>
       <a class="tel rv" href="tel:+40756010484">0756 010 484</a>
       <div class="btns rv">
-        <a class="btn red" href="tel:+40756010484">Sunați acum</a>
-        <a class="btn ghost" href="https://wa.me/40756010484?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20o%20program%C4%83re%20la%20Fix%20Car." target="_blank" rel="noopener">Scrieți pe WhatsApp</a>
+        <a class="btn full" href="tel:+40756010484">Sunați acum</a>
+        <a class="btn light" href="https://wa.me/40756010484?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20o%20program%C4%83re%20la%20Fix%20Car." target="_blank" rel="noopener">WhatsApp</a>
       </div>
-    </div>
-    <div>
       <dl class="det rv">
         <dt>Adresă</dt><dd>Strada Magnoliei 50, Satu Mare</dd>
         <dt>Telefon</dt><dd><a href="tel:+40756010484">0756 010 484</a>, <a href="tel:+40756010485">0756 010 485</a></dd>
         <dt>Email</dt><dd><a href="mailto:contact@fixcarsatumare.ro">contact@fixcarsatumare.ro</a></dd>
         <dt>Facebook</dt><dd><a href="https://www.facebook.com/fixcarsatumare" target="_blank" rel="noopener">Fix Car - Satu Mare</a></dd>
       </dl>
-      <div class="map rv" id="map"><button type="button" id="mapb">Arată harta</button></div>
     </div>
+    <div class="map rv" id="map"><button type="button" id="mapb">Arată harta</button></div>
   </section>
 </main>
 
 <footer>
-  <span class="brand"><img src="img/logo-alb.webp" alt="Fix Car" loading="lazy"></span>
+  <img src="img/logo-alb.webp" alt="Fix Car" loading="lazy">
   <span>Demo realizat de RTWEB pentru Fix Car. Pozele sunt de pe pagina de Facebook Fix Car.</span>
 </footer>
 
@@ -326,24 +360,23 @@
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const desk = matchMedia("(min-width: 900px)");
+  const mob = innerWidth < 700, desk = matchMedia("(min-width: 900px)");
 
-  // campania de Crăciun dispare după 23.12
   if (new Date() > new Date("2026-12-23T23:59:59")) $("#mos").remove();
 
-  // header alb după primul ecran, bara de jos pe telefon
+  // pozele din primul ecran: varianta mică pe telefon
+  const bgs = $$(".hero .bg"); bgs.forEach((im, i) => { if (i) im.loading = "lazy"; im.src = mob ? im.dataset.m : im.dataset.d; });
+
   const top = $("#top"), bar = $("#bar");
-  const onScroll = () => { bar.classList.toggle("on", scrollY > innerHeight * .8); };
+  const onScroll = () => { top.classList.toggle("on", scrollY > 60); bar.classList.toggle("on", scrollY > innerHeight * .8); };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  // meniul pe telefon
   const mb = $("#mb"), menu = $("#menu");
   const setMenu = (on) => { document.documentElement.classList.toggle("menuOpen", on); mb.setAttribute("aria-expanded", on); menu.setAttribute("aria-hidden", !on); mb.firstElementChild.textContent = on ? "Închide" : "Meniu"; };
   mb.addEventListener("click", () => setMenu(!document.documentElement.classList.contains("menuOpen")));
   menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
   addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 
-  // literele din meniu se rostogolesc, valul pornește din mijloc
   $$(".top nav a, .call, .menu nav a").forEach((a) => {
     const t = a.textContent.trim(); a.setAttribute("aria-label", t); const ch = [...t], mid = (ch.length - 1) / 2;
     a.innerHTML = `<span class="roll" aria-hidden="true">${ch.map((c, i) => c === " " ? '<span class="sp"></span>' : `<span class="l"><span style="--d:${Math.round(Math.abs(i - mid) * 24)}">${c}</span></span>`).join("")}</span>`;
@@ -351,45 +384,56 @@ document.addEventListener("DOMContentLoaded", () => {
   mb.addEventListener("click", () => { if (!document.documentElement.classList.contains("menuOpen") || reduce) return;
     menu.querySelectorAll("nav .roll").forEach((r, k) => { r.classList.remove("go"); setTimeout(() => r.classList.add("go"), 450 + k * 90); setTimeout(() => r.classList.remove("go"), 1450 + k * 90); }); });
 
-  // harta se încarcă doar la clic (fără cookie-uri Google înainte)
   $("#mapb").addEventListener("click", () => { $("#map").innerHTML = '<iframe title="Fix Car pe hartă" loading="lazy" src="https://www.google.com/maps?q=Strada+Magnoliei+50,+Satu+Mare&output=embed"></iframe>'; });
 
-  // serviciul curent se aprinde, iar poza din dreapta se schimbă (pe calculator)
+  // serviciul curent se aprinde; pe calculator poza se schimbă cu o cortină
   const rows = $$("#rows li"), pics = $$(".stick img");
   const setOn = (i) => { rows.forEach((r, k) => r.classList.toggle("on", k === i)); pics.forEach((p, k) => p.classList.toggle("on", k === i)); };
   setOn(0);
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setOn(+e.target.dataset.i)), { rootMargin: "-45% 0px -45% 0px" });
   rows.forEach((r) => { io.observe(r); r.addEventListener("mouseenter", () => desk.matches && setOn(+r.dataset.i)); });
 
-  if (reduce || !window.gsap) { $("#door")?.remove(); $$(".laser i").forEach((i) => i.style.transform = "none"); return; }
+  // pozele din primul ecran se schimbă singure
+  const dots = $$(".dots i"); let si = 0;
+  if (!reduce) setInterval(() => { bgs[si].classList.remove("on"); dots[si].classList.remove("on"); si = (si + 1) % bgs.length; bgs[si].classList.add("on"); dots[si].classList.add("on"); }, 5000);
+
+  const phrases = ["Mecanică și revizii.", "Diagnoză auto.", "Electrică auto.", "Vulcanizare.", "Direcție roți 3D.", "AC și ozonizare."];
+  if (reduce || !window.gsap) { $("#cycle").textContent = phrases[0]; $$(".tick").forEach((t) => t.style.strokeDashoffset = 0); return; }
   gsap.registerPlugin(ScrollTrigger);
 
-  // cuvintele urcă din mască
+  // titlurile urcă din mască, textele cuvânt cu cuvânt
   const split = (el) => { const walk = (n) => { [...n.childNodes].forEach((c) => {
       if (c.nodeType === 3) { if (!c.textContent.trim()) return; const f = document.createDocumentFragment();
         c.textContent.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) { f.append(" "); return; } const o = document.createElement("span"); o.className = "lm"; o.innerHTML = "<span></span>"; o.firstChild.textContent = w; f.append(o); });
         c.replaceWith(f); }
       else if (c.nodeType === 1) walk(c); }); }; walk(el); return el.querySelectorAll(".lm > span"); };
+  // rândul care se schimbă literă cu literă, din blur
+  const cyc = $("#cycle"); let pi = 0;
+  const stag = (n) => (n > 1 ? 1 / (n - 1) : 0);
+  const show = (i) => { const ch = [...phrases[i]]; cyc.innerHTML = ch.map((c) => `<span class="ch">${c === " " ? "&nbsp;" : c}</span>`).join("");
+    gsap.fromTo(cyc.children, { opacity: 0, filter: "blur(8px)", yPercent: 55 }, { opacity: 1, filter: "blur(0px)", yPercent: 0, duration: .7, ease: "power2.inOut", stagger: stag(ch.length) }); };
+  const next = () => gsap.to(cyc.children, { opacity: 0, filter: "blur(8px)", yPercent: -55, duration: .6, ease: "power2.inOut", stagger: stag(cyc.children.length) * .6, onComplete: () => { pi = (pi + 1) % phrases.length; show(pi); } });
 
-  // ușa de garaj se ridică și arată hala, apoi intră titlul
-  const h1w = split($(".hero h1"));
-  gsap.set(h1w, { yPercent: 115 }); gsap.set(".hp", { opacity: 0, y: 16 });
-  gsap.timeline({ delay: .25 })
-    .to("#door", { yPercent: -100, duration: 1.5, ease: "expo.inOut" })
-    .from(".bay picture img", { scale: 1.12, duration: 2.2, ease: "expo.out" }, .4)
-    .to(h1w, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: .06 }, 1.05)
-    .to(".hp", { opacity: 1, y: 0, duration: .9, ease: "power3.out", stagger: .1 }, 1.4)
-    .add(() => $("#door").remove());
-  gsap.to(".bay picture", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  const h1w = split($("#h1")); gsap.set(h1w, { yPercent: 112 });
+  gsap.set(["#lead", "#hb"], { opacity: 0, y: 26 });
+  gsap.set("#mos", { opacity: 0, y: 40 });
+  gsap.timeline({ delay: .15 })
+    .to(h1w, { yPercent: 0, duration: 1.4, ease: "expo.out", stagger: .07 }, .1)
+    .to("#lead", { opacity: 1, y: 0, duration: 1.1, ease: "power3.out" }, .7)
+    .add(() => { show(0); setInterval(next, 3400); }, .9)
+    .to("#hb", { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 1)
+    .to("#mos", { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" }, 1.2);
 
-  $$("main .rvl").forEach((el) => { if (el.closest(".hero")) return; const ws = split(el);
-    gsap.from(ws, { yPercent: 115, duration: 1.05, ease: "expo.out", stagger: .05, scrollTrigger: { trigger: el, start: "top 88%" } }); });
-  $$("main .tx").forEach((el) => { const ws = split(el); if (!ws.length) return;
-    gsap.from(ws, { yPercent: 110, duration: .9, ease: "expo.out", stagger: Math.min(.025, .6 / ws.length), scrollTrigger: { trigger: el, start: "top 92%" } }); });
-  $$("main .rv").forEach((el) => gsap.from(el, { y: 24, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%" } }));
 
-  // laserul de aliniere se trage din mijloc spre capete
-  $$(".laser").forEach((l) => gsap.to(l.querySelector("i"), { scaleX: 1, duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: l, start: "top 85%", onEnter: () => l.classList.add("on") } }));
+  $$("main .rvl").forEach((el) => gsap.from(split(el), { yPercent: 115, duration: 1.05, ease: "expo.out", stagger: .05, scrollTrigger: { trigger: el, start: "top 88%" } }));
+  $$("main .tx").forEach((el) => { const ws = split(el); gsap.from(ws, { yPercent: 110, duration: .9, ease: "expo.out", stagger: Math.min(.025, .6 / ws.length), scrollTrigger: { trigger: el, start: "top 92%" } }); });
+  $$("main .rv").forEach((el) => gsap.from(el, { y: 30, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%" } }));
+  gsap.from("#rows li", { y: 26, opacity: 0, duration: .9, ease: "power3.out", stagger: .08, scrollTrigger: { trigger: "#rows", start: "top 85%" } });
+
+  // bifele se trag pe rând, ca cu pixul
+  gsap.to(".tick", { strokeDashoffset: 0, duration: .55, ease: "power2.out", stagger: .35, scrollTrigger: { trigger: "#list", start: "top 78%" } });
+  gsap.from(".tyre .zero", { scale: .7, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".tyre", start: "top 75%" } });
+  gsap.fromTo(".fleet .bg", { yPercent: -8 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".fleet", start: "top bottom", end: "bottom top", scrub: true } });
 });
 </script>
 </body>
