@@ -7,9 +7,9 @@
 <meta name="description" content="Service auto în Satu Mare: mecanică, diagnoză, electrică, vulcanizare, direcție roți, AC. Strada Magnoliei 50, programări la 0756 010 484.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2555">
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("ready")},3000)</script>
 <link rel="preload" href="fonts/Satoshi-Bold.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" as="image" href="img/f3.webp" media="(min-width: 700px)">
-<link rel="preload" as="image" href="img/f3-m.webp" media="(max-width: 699px)">
+<link rel="preload" as="image" href="img/f3.webp" imagesrcset="img/f3-m.webp 700w, img/f3.webp 1400w" imagesizes="100vw">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js" defer></script>
 <style>
@@ -57,6 +57,8 @@
   .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; color: #fff; background: var(--navy2); }
   .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
   .hero .bg.on { opacity: 1; animation: kb 7s ease-out both; }
+  .hero .bg.wait { animation-play-state: paused; }
+  .js:not(.ready) #h1, .js:not(.ready) #lead, .js:not(.ready) #hb, .js:not(.ready) #mos { opacity: 0; }
   @keyframes kb { from { transform: scale(1.08); } to { transform: scale(1); } }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,26,63,.55) 0%, rgba(8,26,63,.1) 26%, rgba(8,26,63,.25) 50%, rgba(8,26,63,.9) 86%, rgba(8,26,63,.96) 100%); }
   .heroIn { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(30px, 6vh, 60px); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: end; }
@@ -232,7 +234,7 @@
 
 <main>
   <section class="hero" style="padding:0">
-    <img class="bg on" data-d="img/f3.webp" data-m="img/f3-m.webp" alt="Mercedes roșu pe elevator în hala Fix Car" fetchpriority="high">
+    <img class="bg on wait" src="img/f3.webp" srcset="img/f3-m.webp 700w, img/f3.webp 1400w" sizes="100vw" data-d="img/f3.webp" data-m="img/f3-m.webp" alt="Mercedes roșu pe elevator în hala Fix Car" fetchpriority="high" decoding="async" onload="this.classList.remove('wait')">
     <img class="bg" data-d="img/f7.webp" data-m="img/f7-m.webp" alt="Mecanic Fix Car lucrând sub capotă">
     <img class="bg" data-d="img/f2.webp" data-m="img/f2-m.webp" alt="Mecanic la aparatul de geometrie roți">
     <img class="bg" data-d="img/f6.webp" data-m="img/f6-m.webp" alt="Hala Fix Car cu elevatoare">
@@ -379,7 +381,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (new Date() > new Date("2026-12-23T23:59:59")) $("#mos").remove();
 
   // pozele din primul ecran: varianta mică pe telefon
-  const bgs = $$(".hero .bg"); bgs.forEach((im, i) => { if (i) im.loading = "lazy"; im.src = mob ? im.dataset.m : im.dataset.d; });
+  const bgs = $$(".hero .bg"); if (bgs[0].complete) bgs[0].classList.remove("wait");
+  const later = () => bgs.slice(1).forEach((im) => { im.decoding = "async"; im.src = mob ? im.dataset.m : im.dataset.d; });
+  if (document.readyState === "complete") setTimeout(later, 1500); else addEventListener("load", () => setTimeout(later, 1500));
 
   const top = $("#top"), bar = $("#bar");
   const onScroll = () => { top.classList.toggle("on", scrollY > 60); bar.classList.toggle("on", scrollY > innerHeight * .8); };
@@ -409,10 +413,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // pozele din primul ecran se schimbă singure
   const dots = $$(".dots i"); let si = 0;
-  if (!reduce) setInterval(() => { bgs[si].classList.remove("on"); dots[si].classList.remove("on"); si = (si + 1) % bgs.length; bgs[si].classList.add("on"); dots[si].classList.add("on"); }, 5000);
+  if (!reduce) setInterval(() => { const n = (si + 1) % bgs.length; if (!bgs[n].naturalWidth) return; bgs[si].classList.remove("on"); dots[si].classList.remove("on"); si = (si + 1) % bgs.length; bgs[si].classList.add("on"); dots[si].classList.add("on"); }, 5000);
 
   const phrases = ["Mecanică și revizii.", "Diagnoză auto.", "Electrică auto.", "Vulcanizare.", "Direcție roți 3D.", "AC și ozonizare."];
-  if (reduce || !window.gsap) { $("#cycle").textContent = phrases[0]; $$(".tick").forEach((t) => t.style.strokeDashoffset = 0); return; }
+  if (reduce || !window.gsap) { document.documentElement.classList.add("ready"); $("#cycle").textContent = phrases[0]; $$(".tick").forEach((t) => t.style.strokeDashoffset = 0); return; }
   gsap.registerPlugin(ScrollTrigger);
 
   // titlurile urcă din mască, textele cuvânt cu cuvânt
@@ -431,6 +435,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const h1w = split($("#h1")); gsap.set(h1w, { yPercent: 112 });
   gsap.set(["#lead", "#hb"], { opacity: 0, y: 26 });
   gsap.set("#mos", { opacity: 0, y: 40 });
+  document.documentElement.classList.add("ready");
   gsap.timeline({ delay: .15 })
     .to(h1w, { yPercent: 0, duration: 1.4, ease: "expo.out", stagger: .07 }, .1)
     .to("#lead", { opacity: 1, y: 0, duration: 1.1, ease: "power3.out" }, .7)
